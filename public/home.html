@@ -197,7 +197,42 @@ body{overflow-x:hidden}
 @media(max-width:800px){.home-lead-form{grid-template-columns:1fr;gap:20px}.home-lead-submit{grid-column:1}}
 @media(max-width:520px){.home-lead-fields{grid-template-columns:1fr}.home-lead-message{grid-column:auto}.home-lead-submit{align-items:flex-start;flex-direction:column}}
 </style>
-</head>
+<style>
+/* WithBeasley interaction finish */
+:root{--wb-motion:cubic-bezier(.2,.75,.15,1);--wb-progress:0}
+html{scroll-padding-top:92px}
+body{background:#fff}
+.wb-page-progress{position:fixed;z-index:120;top:0;left:0;width:100%;height:2px;pointer-events:none;background:rgba(255,255,255,.16)}
+.wb-page-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#a9834c,#e8d1a7);transform:scaleX(var(--wb-progress));transform-origin:left;will-change:transform}
+.wb-hero-object{transform:translate3d(var(--wb-x,0px),calc(-43% + var(--wb-y,0px)),0) rotateX(var(--wb-rx,0deg)) rotateY(var(--wb-ry,0deg));transform-style:preserve-3d;transition:transform .65s var(--wb-motion)}
+.wb-hero-object .wb-arch{backface-visibility:hidden;box-shadow:inset 0 0 70px rgba(224,188,128,.09),0 30px 75px rgba(0,0,0,.24),0 0 0 1px rgba(255,255,255,.035)}
+.wb-hero-object .wb-core{transform:translateZ(34px)}
+.hero .actions .btn{position:relative;overflow:hidden;isolation:isolate}
+.hero .actions .btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.24) 48%,transparent 72%);transform:translateX(-130%);transition:transform .7s var(--wb-motion);z-index:-1}
+.hero .actions .btn:hover:after{transform:translateX(130%)}
+.properties .card{--tilt-x:0deg;--tilt-y:0deg;--lift:0px;transform:perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(var(--lift));transform-style:preserve-3d;will-change:transform;transition:transform .48s var(--wb-motion),box-shadow .48s var(--wb-motion)}
+.properties .card:hover{--lift:-7px;box-shadow:0 28px 64px rgba(35,25,18,.16)}
+.properties .card .cardimg{overflow:hidden;position:relative}
+.properties .card .cardimg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.14),transparent 42%,rgba(20,12,6,.12))}
+.properties .card .cardimg img{transition:transform 1s var(--wb-motion),filter .5s ease;will-change:transform}
+.properties .card:hover .cardimg img{transform:scale(1.065);filter:saturate(1.06)}
+.properties .card .cardbody{transform:translateZ(16px)}
+.properties .card.wb-card-enter{opacity:0;translate:0 18px}
+.properties .card.wb-card-enter.wb-card-visible{opacity:1;translate:0 0;transition:opacity .7s var(--wb-motion),translate .7s var(--wb-motion),transform .48s var(--wb-motion),box-shadow .48s var(--wb-motion)}
+.searchbox{box-shadow:0 34px 90px rgba(22,15,9,.18);border-color:rgba(255,255,255,.65)}
+.searchbox .field select{transition:border-color .2s,box-shadow .2s,transform .2s}
+.searchbox .field select:focus{outline:none;border-color:#a9834c;box-shadow:0 0 0 3px rgba(169,131,76,.14)}
+.sectionhead h2,.subhead h2,.about-copy h2{letter-spacing:-.025em;text-wrap:balance}
+.tile,.feature,.resource,.faq{transition:transform .45s var(--wb-motion),box-shadow .45s var(--wb-motion)}
+.tile:hover,.feature:hover{transform:translateY(-6px);box-shadow:0 24px 54px rgba(42,29,17,.1)}
+.home-lead-form{border-radius:3px}
+.home-lead-submit .btn{transition:transform .25s var(--wb-motion),box-shadow .25s}
+.home-lead-submit .btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(40,25,12,.18)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #b18a52;outline-offset:4px}
+@media(max-width:800px){.wb-hero-object{opacity:.28;right:-2%;width:185px;height:255px;top:34%;transform:translate3d(0,0,0)}.properties .card{transform:none!important;will-change:auto}.properties .card .cardbody{transform:none}}
+@media(hover:none),(pointer:coarse){.wb-hero-object{transition:none}.properties .card{transform:none!important;will-change:auto}}
+@media(prefers-reduced-motion:reduce){.wb-page-progress{display:none}.wb-hero-object{transform:translateY(-43%)!important;transition:none!important}.properties .card,.properties .card *,.tile,.feature,.resource,.faq{transition:none!important;transform:none!important}.properties .card.wb-card-enter{opacity:1;translate:none}}
+</style></head>
 <body>
 <nav class="nav" id="nav"><div class="wrap navin"><a class="brand" href="/">WithBeasley</a><div class="links"><a href="/">Home</a><a href="/properties">Properties</a><a href="/properties?type=Land">Land</a><a href="/buy">Buy</a><a href="/sell">Sell</a><a href="/rent">Rent</a><a href="/neighborhoods">Neighborhoods</a><a href="/guides">Guides</a></div><a class="navcta" href="#contact">Contact</a><button class="mobile-toggle" id="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu ☰</button><div class="mobile-menu" id="mobile-menu"><a href="/">Home</a><a href="/properties">All properties</a><a href="/properties?type=House">Homes</a><a href="/properties?type=Land">Land</a><a href="/properties?status=for_rent">Rentals</a><a href="/buy">Buy</a><a href="/sell">Sell</a><a href="/neighborhoods">Neighborhoods</a><a href="/guides">Guides</a><a href="#contact">Contact</a></div></div></nav>
 <main>
@@ -292,4 +327,29 @@ document.getElementById('nav').classList.remove('scrolled');window.addEventListe
  });
 })();
 </script>
-</body></html>
+<script>
+(function(){
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const bar=document.createElement('div');bar.className='wb-page-progress';bar.setAttribute('aria-hidden','true');bar.innerHTML='<span></span>';document.body.appendChild(bar);
+ let ticking=false;
+ function progress(){const max=document.documentElement.scrollHeight-innerHeight;document.documentElement.style.setProperty('--wb-progress',max>0?String(Math.min(1,scrollY/max)):'0');ticking=false}
+ window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(progress);ticking=true}},{passive:true});progress();
+ if(reduce)return;
+ const hero=document.querySelector('.hero'),object=document.querySelector('.wb-hero-object');
+ if(hero&&object&&fine){
+  let frame=0,px=0,py=0;
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;if(!frame)frame=requestAnimationFrame(()=>{object.style.setProperty('--wb-x',(px*13).toFixed(1)+'px');object.style.setProperty('--wb-y',(py*10).toFixed(1)+'px');object.style.setProperty('--wb-rx',(py*-5).toFixed(2)+'deg');object.style.setProperty('--wb-ry',(px*7).toFixed(2)+'deg');frame=0})},{passive:true});
+  hero.addEventListener('pointerleave',()=>{object.style.setProperty('--wb-x','0px');object.style.setProperty('--wb-y','0px');object.style.setProperty('--wb-rx','0deg');object.style.setProperty('--wb-ry','0deg')},{passive:true});
+ }
+ const grid=document.getElementById('properties');
+ if(grid){
+  const revealCards=()=>{const cards=grid.querySelectorAll('.properties .card');cards.forEach((card,i)=>{card.classList.add('wb-card-enter');card.style.transitionDelay=Math.min(i,8)*55+'ms'});if(!('IntersectionObserver'in window)){cards.forEach(c=>c.classList.add('wb-card-visible'));return}const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('wb-card-visible');io.unobserve(entry.target)}}),{threshold:.08});cards.forEach(c=>io.observe(c))};
+  new MutationObserver(()=>requestAnimationFrame(revealCards)).observe(grid,{childList:true,subtree:true});
+  revealCards();
+  if(fine)grid.addEventListener('pointermove',e=>{const card=e.target.closest('.card');if(!card)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.setProperty('--tilt-y',((x-.5)*5).toFixed(2)+'deg');card.style.setProperty('--tilt-x',((.5-y)*4).toFixed(2)+'deg');card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%')},{passive:true});
+  grid.addEventListener('pointerout',e=>{const card=e.target.closest('.card');if(card&&!card.contains(e.relatedTarget)){card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg')}},{passive:true});
+ }
+ document.querySelectorAll('img').forEach(img=>{if(!img.hasAttribute('decoding'))img.decoding='async';if(!img.closest('.hero')&&!img.hasAttribute('loading'))img.loading='lazy'});
+})();
+</script></body></html>
