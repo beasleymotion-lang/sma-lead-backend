@@ -1,7 +1,4 @@
 {
-  "installCommand": "true",
-  "buildCommand": "true",
-  "outputDirectory": ".",
   "rewrites": [
     {
       "source": "/properties",
