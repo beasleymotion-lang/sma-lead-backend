@@ -113,8 +113,126 @@ body{overflow-x:hidden}
 @media(max-width:800px){.about-replacement{padding:76px 0}.about-replacement .storygrid{grid-template-columns:1fr;gap:34px}.portrait-frame{min-height:430px}}
 @media(max-width:520px){.portrait-frame{min-height:360px}.about-copy p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-ready [data-reveal]{opacity:1;transform:none}}
+
+/* 2027 listing controls and finishing details */
+.listing-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:-12px 0 26px;flex-wrap:wrap}
+.listing-tabs{display:inline-flex;gap:5px;padding:5px;background:#f4f0e9;border:1px solid rgba(59,42,32,.09);border-radius:999px}
+.listing-tabs button{appearance:none;border:0;background:transparent;color:#766b60;padding:10px 18px;border-radius:999px;font:700 11px Manrope,sans-serif;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.listing-tabs button[aria-pressed="true"]{background:#3b2a20;color:#fff;box-shadow:0 3px 10px rgba(35,25,18,.15)}
+.listing-tools{display:flex;align-items:center;gap:16px;color:#81766b;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.listing-tools button{border:0;background:none;color:#9b784c;font:700 10px Manrope,sans-serif;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;padding:8px 0}
+.listing-tools button:hover{text-decoration:underline}
+#listing-count{font-variant-numeric:tabular-nums}
+.card{border-radius:4px}.cardimg{background:#eee8df}.cardimg img{display:block}
+.searchbox{border:1px solid rgba(59,42,32,.08);border-radius:8px;backdrop-filter:blur(16px)}
+.field select{min-height:44px}.go{min-height:44px;border-radius:3px}
+@media(max-width:600px){.listing-toolbar{align-items:flex-start}.listing-tools{width:100%;justify-content:space-between}}
+
+/* Immersive interaction layer: depth without heavyweight 3D dependencies */
+:root{--wb-ease:cubic-bezier(.2,.75,.15,1)}
+.hero{isolation:isolate;min-height:min(900px,94svh)}
+.hero .wrap{max-width:1280px}
+.hero .wrap>h1,.hero .wrap>.eyebrow,.hero .wrap>p,.hero .wrap>.actions{max-width:690px}
+.hero .wrap>h1{font-size:clamp(58px,7.4vw,104px);text-wrap:balance}
+.hero:before{z-index:0;opacity:.55;transform:scale(1.04);animation:wbHeroDrift 24s ease-in-out infinite alternate}
+.hero:after{z-index:1}
+.wb-hero-object{position:absolute;z-index:2;right:clamp(4%,calc((100vw - 1280px)/2 + 34px),10%);top:50%;width:clamp(230px,28vw,390px);height:clamp(330px,38vw,500px);transform:translateY(-43%);perspective:1100px;pointer-events:none;filter:drop-shadow(0 38px 65px rgba(0,0,0,.28));animation:wbObjectIn 1.4s var(--wb-ease) .2s both}
+.wb-hero-object .wb-arch{position:absolute;inset:8% 10% 4%;border:1px solid rgba(232,207,164,.72);border-radius:48% 48% 3px 3px;transform:rotateY(-13deg) rotateX(3deg);background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.015));box-shadow:inset 0 0 70px rgba(224,188,128,.08),0 25px 60px rgba(0,0,0,.15)}
+.wb-hero-object .wb-arch:before,.wb-hero-object .wb-arch:after{content:"";position:absolute;inset:7% 8%;border:1px solid rgba(232,207,164,.32);border-radius:48% 48% 2px 2px}
+.wb-hero-object .wb-arch:after{inset:15% 17%;border-color:rgba(232,207,164,.18)}
+.wb-hero-object .wb-orbit{position:absolute;width:115%;height:42%;left:-8%;top:28%;border:1px solid rgba(226,194,139,.65);border-radius:50%;transform:rotate(-28deg) rotateY(55deg);animation:wbOrbit 18s linear infinite}
+.wb-hero-object .wb-orbit:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#e2c28b;box-shadow:0 0 22px 7px rgba(226,194,139,.38);left:12%;top:13%}
+.wb-hero-object .wb-core{position:absolute;width:34%;aspect-ratio:1;left:33%;top:32%;border-radius:50%;background:radial-gradient(circle at 32% 27%,#f4e5c8 0,#c49a60 22%,#765638 54%,#32251b 78%);box-shadow:inset -18px -18px 34px rgba(0,0,0,.38),0 22px 65px rgba(0,0,0,.28);animation:wbFloat 7s ease-in-out infinite}
+.wb-hero-object .wb-object-caption{position:absolute;bottom:0;left:0;right:0;text-align:center;color:rgba(255,255,255,.74);font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
+.wb-scroll-cue{position:absolute;z-index:3;right:34px;bottom:30px;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.7);font:9px 'IBM Plex Mono',monospace;letter-spacing:.17em;text-transform:uppercase}
+.wb-scroll-cue:after{content:"";display:block;width:54px;height:1px;background:rgba(255,255,255,.65);transform-origin:left;animation:wbCue 2s ease-in-out infinite}
+.wb-progress{position:fixed;z-index:100;left:0;top:0;width:100%;height:2px;pointer-events:none;background:transparent}
+.wb-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#b18a52,#e4c894);transform:scaleX(0);transform-origin:left}
+.nav .links a{position:relative}
+.nav .links a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:currentColor;transition:right .35s var(--wb-ease)}
+.nav .links a:hover:after{right:0}
+.btn,.go,.listing-tabs button,.listing-tools button,.mobile-toggle{position:relative;overflow:hidden}
+.btn:before,.go:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.2) 48%,transparent 72%);transform:translateX(-120%);transition:transform .7s var(--wb-ease);pointer-events:none}
+.btn:hover:before,.go:hover:before{transform:translateX(120%)}
+.properties .card{transform-style:preserve-3d;will-change:transform;transition:transform .45s var(--wb-ease),box-shadow .45s var(--wb-ease)}
+.properties .card:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.2),transparent 55%);transition:opacity .3s}
+.properties .card:hover:after{opacity:1}
+.properties .card .cardbody{transform:translateZ(18px)}
+.properties .card .cardimg img{will-change:transform}
+.tile{transform-style:preserve-3d}
+.tilebody{transform:translateZ(12px)}
+[data-reveal]{transition-delay:var(--reveal-delay,0ms)}
+.wb-lightbox{position:fixed;z-index:200;inset:0;background:rgba(14,12,10,.96);display:grid;place-items:center;padding:28px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;backdrop-filter:blur(18px)}
+.wb-lightbox.open{opacity:1;visibility:visible}
+.wb-lightbox img{max-width:min(94vw,1500px);max-height:86vh;object-fit:contain;box-shadow:0 30px 100px rgba(0,0,0,.4);transform:scale(.96);transition:transform .45s var(--wb-ease)}
+.wb-lightbox.open img{transform:scale(1)}
+.wb-lightbox button{position:absolute;top:24px;right:28px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:white;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
+@keyframes wbHeroDrift{from{transform:scale(1.04) translate3d(-.5%,0,0)}to{transform:scale(1.1) translate3d(.8%,-1%,0)}}
+@keyframes wbObjectIn{from{opacity:0;transform:translate3d(0,-38%,0) rotateY(12deg)}to{opacity:1;transform:translate3d(0,-43%,0) rotateY(0)}}
+@keyframes wbOrbit{to{transform:rotate(332deg) rotateY(55deg)}}
+@keyframes wbFloat{0%,100%{transform:translateY(-8px) translateZ(20px)}50%{transform:translateY(10px) translateZ(45px)}}
+@keyframes wbCue{0%,100%{transform:scaleX(.45);opacity:.45}50%{transform:scaleX(1);opacity:1}}
+@media(max-width:900px){.wb-hero-object{right:1%;top:52%;width:230px;height:330px;opacity:.65}.hero .wrap>h1,.hero .wrap>p{max-width:640px}.hero:after{background:linear-gradient(90deg,rgba(12,10,8,.88),rgba(12,10,8,.48) 72%,rgba(12,10,8,.38))}}
+@media(max-width:620px){.hero{min-height:820px;min-height:88svh}.wb-hero-object{width:155px;height:225px;right:-2%;top:34%;opacity:.34}.wb-scroll-cue{display:none}.hero .wrap>h1{font-size:clamp(54px,15vw,76px);max-width:95%}.hero .wrap>p{font-size:15px;max-width:90%}.hero-bottom{bottom:20px}.properties .card{will-change:auto}}
+@media(hover:none),(pointer:coarse){.properties .card{transform:none!important}.wb-hero-object .wb-orbit{animation-duration:28s}}
+@media(prefers-reduced-motion:reduce){.wb-hero-object,.wb-hero-object *,.hero:before,.wb-scroll-cue:after{animation:none!important}.properties .card{transform:none!important;will-change:auto}}
+
+
+.home-lead-form{margin-top:62px;padding:clamp(24px,4vw,44px);background:#f8f5ef;color:var(--ink);border:1px solid rgba(255,255,255,.12);box-shadow:0 28px 70px rgba(0,0,0,.14);display:grid;grid-template-columns:.72fr 1.28fr;gap:32px;align-items:start}
+.home-lead-heading h3{font:400 clamp(30px,3.5vw,43px)/1.08 'DM Serif Display',serif;margin:12px 0}
+.home-lead-heading p{font-size:13px;line-height:1.8;color:#71665c}
+.home-lead-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.home-lead-fields label{display:grid;gap:7px;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#756a60}
+.home-lead-fields label span{font:400 10px Manrope,sans-serif;text-transform:none;letter-spacing:0}
+.home-lead-fields input,.home-lead-fields textarea{width:100%;min-width:0;border:1px solid rgba(59,42,32,.16);border-radius:3px;background:#fff;padding:13px 14px;color:var(--ink);font:13px Manrope,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.home-lead-fields input:focus,.home-lead-fields textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(177,138,82,.13)}
+.home-lead-message{grid-column:1/-1}
+.home-lead-fields textarea{resize:vertical;min-height:88px}
+.home-lead-submit{grid-column:2;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.home-lead-submit .btn{border:0;cursor:pointer}
+.home-lead-submit .btn:disabled{opacity:.6;cursor:wait}
+.home-lead-status{margin:0;font-size:12px;line-height:1.6;color:#62594f}
+.home-lead-status.success{color:#286344}.home-lead-status.failure{color:#9b3d32}
+.home-lead-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important}
+@media(max-width:800px){.home-lead-form{grid-template-columns:1fr;gap:20px}.home-lead-submit{grid-column:1}}
+@media(max-width:520px){.home-lead-fields{grid-template-columns:1fr}.home-lead-message{grid-column:auto}.home-lead-submit{align-items:flex-start;flex-direction:column}}
 </style>
-</head>
+<style>
+/* WithBeasley interaction finish */
+:root{--wb-motion:cubic-bezier(.2,.75,.15,1);--wb-progress:0}
+html{scroll-padding-top:92px}
+body{background:#fff}
+.wb-page-progress{position:fixed;z-index:120;top:0;left:0;width:100%;height:2px;pointer-events:none;background:rgba(255,255,255,.16)}
+.wb-page-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#a9834c,#e8d1a7);transform:scaleX(var(--wb-progress));transform-origin:left;will-change:transform}
+.wb-hero-object{transform:translate3d(var(--wb-x,0px),calc(-43% + var(--wb-y,0px)),0) rotateX(var(--wb-rx,0deg)) rotateY(var(--wb-ry,0deg));transform-style:preserve-3d;transition:transform .65s var(--wb-motion)}
+.wb-hero-object .wb-arch{backface-visibility:hidden;box-shadow:inset 0 0 70px rgba(224,188,128,.09),0 30px 75px rgba(0,0,0,.24),0 0 0 1px rgba(255,255,255,.035)}
+.wb-hero-object .wb-core{transform:translateZ(34px)}
+.hero .actions .btn{position:relative;overflow:hidden;isolation:isolate}
+.hero .actions .btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.24) 48%,transparent 72%);transform:translateX(-130%);transition:transform .7s var(--wb-motion);z-index:-1}
+.hero .actions .btn:hover:after{transform:translateX(130%)}
+.properties .card{--tilt-x:0deg;--tilt-y:0deg;--lift:0px;transform:perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(var(--lift));transform-style:preserve-3d;will-change:transform;transition:transform .48s var(--wb-motion),box-shadow .48s var(--wb-motion)}
+.properties .card:hover{--lift:-7px;box-shadow:0 28px 64px rgba(35,25,18,.16)}
+.properties .card .cardimg{overflow:hidden;position:relative}
+.properties .card .cardimg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.14),transparent 42%,rgba(20,12,6,.12))}
+.properties .card .cardimg img{transition:transform 1s var(--wb-motion),filter .5s ease;will-change:transform}
+.properties .card:hover .cardimg img{transform:scale(1.065);filter:saturate(1.06)}
+.properties .card .cardbody{transform:translateZ(16px)}
+.properties .card.wb-card-enter{opacity:0;translate:0 18px}
+.properties .card.wb-card-enter.wb-card-visible{opacity:1;translate:0 0;transition:opacity .7s var(--wb-motion),translate .7s var(--wb-motion),transform .48s var(--wb-motion),box-shadow .48s var(--wb-motion)}
+.searchbox{box-shadow:0 34px 90px rgba(22,15,9,.18);border-color:rgba(255,255,255,.65)}
+.searchbox .field select{transition:border-color .2s,box-shadow .2s,transform .2s}
+.searchbox .field select:focus{outline:none;border-color:#a9834c;box-shadow:0 0 0 3px rgba(169,131,76,.14)}
+.sectionhead h2,.subhead h2,.about-copy h2{letter-spacing:-.025em;text-wrap:balance}
+.tile,.feature,.resource,.faq{transition:transform .45s var(--wb-motion),box-shadow .45s var(--wb-motion)}
+.tile:hover,.feature:hover{transform:translateY(-6px);box-shadow:0 24px 54px rgba(42,29,17,.1)}
+.home-lead-form{border-radius:3px}
+.home-lead-submit .btn{transition:transform .25s var(--wb-motion),box-shadow .25s}
+.home-lead-submit .btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(40,25,12,.18)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #b18a52;outline-offset:4px}
+@media(max-width:800px){.wb-hero-object{opacity:.28;right:-2%;width:185px;height:255px;top:34%;transform:translate3d(0,0,0)}.properties .card{transform:none!important;will-change:auto}.properties .card .cardbody{transform:none}}
+@media(hover:none),(pointer:coarse){.wb-hero-object{transition:none}.properties .card{transform:none!important;will-change:auto}}
+@media(prefers-reduced-motion:reduce){.wb-page-progress{display:none}.wb-hero-object{transform:translateY(-43%)!important;transition:none!important}.properties .card,.properties .card *,.tile,.feature,.resource,.faq{transition:none!important;transform:none!important}.properties .card.wb-card-enter{opacity:1;translate:none}}
+</style></head>
 <body>
 <nav class="nav" id="nav"><div class="wrap navin"><a class="brand" href="/">WithBeasley</a><div class="links"><a href="/">Home</a><a href="/properties">Properties</a><a href="/properties?type=Land">Land</a><a href="/buy">Buy</a><a href="/sell">Sell</a><a href="/rent">Rent</a><a href="/neighborhoods">Neighborhoods</a><a href="/guides">Guides</a></div><a class="navcta" href="#contact">Contact</a><button class="mobile-toggle" id="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu ☰</button><div class="mobile-menu" id="mobile-menu"><a href="/">Home</a><a href="/properties">All properties</a><a href="/properties?type=House">Homes</a><a href="/properties?type=Land">Land</a><a href="/properties?status=for_rent">Rentals</a><a href="/buy">Buy</a><a href="/sell">Sell</a><a href="/neighborhoods">Neighborhoods</a><a href="/guides">Guides</a><a href="#contact">Contact</a></div></div></nav>
 <main>
@@ -124,7 +242,7 @@ body{overflow-x:hidden}
 <section class="about-replacement" id="about"><div class="wrap storygrid">
 <div class="portrait-frame blaze-portrait"><img src="/images/blaze-beasley.webp" alt="Blaze Beasley, founder of WithBeasley" loading="lazy" decoding="async" onerror="this.style.display='none'"><div class="portrait-fallback" aria-hidden="true">BB</div><div class="portrait-note">Blaze Beasley · San Miguel de Allende</div></div>
 <div class="about-copy"><div class="eyebrow">Meet Blaze</div><h2>A personal connection to a place worth calling home.</h2><p>I’m Blaze Beasley. I made San Miguel de Allende home and built WithBeasley around something I value: helping people get to know a place before making a big decision about it.</p><p>Whether you are considering a move, looking for a second home, or exploring an investment, I can help you get your bearings, understand the different neighborhoods, narrow down property options, and coordinate visits.</p><p>I believe the experience should feel personal, informed, and straightforward. When a question calls for legal, financial, or transaction expertise, I’ll help connect you with the appropriate qualified local professionals.</p><p class="about-signoff">A local perspective. A more personal search.</p><a class="btn gold" href="#contact">Get to know San Miguel</a></div>
-</div></section><section class="section"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow kicker">The collection</div><h2>Homes worth slowing down for.</h2></div><p>Current opportunities pulled directly from the live property database. Lot measurements shown here come from the same property records used by the Admin Dashboard.</p></div><div id="properties"><div class="loading">Loading current properties…</div></div><div id="empty">No properties match those filters yet.</div></div></section>
+</div></section><section class="section"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow kicker">The collection</div><h2>Homes worth slowing down for.</h2></div><p>Current opportunities pulled directly from the live property database. Lot measurements shown here come from the same property records used by the Admin Dashboard.</p></div><div class="listing-toolbar" aria-label="Property listing controls"><div class="listing-tabs" role="group" aria-label="Listing status"><button type="button" data-listing-mode="for_sale" aria-pressed="true">For sale</button><button type="button" data-listing-mode="for_rent" aria-pressed="false">For rent</button></div><div class="listing-tools"><span id="listing-count" aria-live="polite">Showing current listings</span><button type="button" id="reset-search">Reset filters</button></div></div><div id="properties"><div class="loading">Loading current properties…</div></div><div id="empty">No properties match those filters yet.</div></div></section>
 
 <section class="featureband" id="neighborhood-guides"><div class="wrap">
 <div class="subhead"><div class="eyebrow">Browse by location</div><h2>Explore San Miguel by neighborhood.</h2><p>Every district has its own rhythm. Start with the areas that fit the way you want to live, then explore available properties.</p></div>
@@ -160,6 +278,18 @@ body{overflow-x:hidden}
 <section class="contactband" id="contact"><div class="wrap contactgrid">
 <div><div class="eyebrow">Start a conversation</div><h2>Let’s find your San Miguel.</h2><p>Whether you are buying, selling, renting, investing, or simply exploring the idea of living here, reach out. We can talk through the city, your priorities, and a sensible next step.</p><div class="actions"><a class="btn gold" href="mailto:beasleymotion@gmail.com">Email Blaze</a><a class="btn outline" href="https://wa.me/12109157177">WhatsApp</a></div></div>
 <div class="contactdetails"><strong>Blaze Beasley</strong><br>San Miguel de Allende, Guanajuato, Mexico<br><a href="mailto:beasleymotion@gmail.com">beasleymotion@gmail.com</a><br>+1 (210) 915-7177</div>
+</div>
+<form class="home-lead-form" id="home-lead-form">
+  <div class="home-lead-heading"><span class="eyebrow">A personal introduction</span><h3>Tell me what you’re looking for.</h3><p>Share a little about your plans. Your message goes directly to WithBeasley.</p></div>
+  <div class="home-lead-fields">
+    <label>Your name<input name="name" autocomplete="name" maxlength="120" required placeholder="Full name"></label>
+    <label>Email address<input name="email" type="email" autocomplete="email" maxlength="200" required placeholder="you@example.com"></label>
+    <label>Phone <span>(optional)</span><input name="phone" autocomplete="tel" maxlength="50" placeholder="+1 or +52"></label>
+    <label class="home-lead-message">What brings you to San Miguel?<textarea name="message" maxlength="3000" rows="3" placeholder="I’m looking for a home, considering a move, exploring an investment..."></textarea></label>
+  </div>
+  <input name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="home-lead-honeypot">
+  <div class="home-lead-submit"><button class="btn gold" type="submit">Send your enquiry <span aria-hidden="true">↗</span></button><p class="home-lead-status" id="home-lead-status" role="status" aria-live="polite"></p></div>
+</form>
 </div></section>
 </main>
 <footer class="footer"><div class="wrap footerin"><div><strong>WithBeasley</strong><div>San Miguel de Allende, Guanajuato</div></div><div>Independent local property search</div></div></footer>
@@ -172,11 +302,54 @@ function money(value,currency){const n=Number(value);if(!Number.isFinite(n))retu
 function firstImage(p){return p.og_image||p.featured_image||(Array.isArray(p.images)&&p.images[0]&&p.images[0].url)||''}
 function size(value){const n=Number(value);return Number.isFinite(n)&&n>0?n.toLocaleString('en-US')+' m²':''}
 function card(p,index=0){const img=firstImage(p);const facts=[];if(p.bedrooms)facts.push(`${esc(p.bedrooms)} beds`);if(p.bathrooms)facts.push(`${esc(p.bathrooms)} baths`);if(p.construction_size)facts.push(`${size(p.construction_size)} construction`);if(p.lot_size)facts.push(`${size(p.lot_size)} lot`);return `<a class="card" href="/properties/${encodeURIComponent(p.slug||p.id)}"><div class="cardimg">${img?`<img src="${esc(img)}" alt="${esc(p.title||'San Miguel property')}" ${index<3?'fetchpriority="high" loading="eager"':'loading="lazy"'} decoding="async">`:''}<span class="badge">${p.status==='for_rent'?'For Rent':'For Sale'}</span></div><div class="cardbody"><div class="price">${money(p.price,p.currency)}</div><div class="meta">${esc(p.neighborhood||'San Miguel de Allende')}${facts.length?' · '+facts.join(' · '):''}</div><div class="cardtitle">${esc(p.title||'San Miguel de Allende property')}</div><div class="view">View property →</div></div></a>`}
-function renderList(list){const el=document.getElementById('properties');el.innerHTML='<div class="properties">'+list.slice(0,9).map((p,i)=>card(p,i)).join('')+'</div>';document.getElementById('empty').style.display='none'}
+function renderList(list){const el=document.getElementById('properties'),count=document.getElementById('listing-count');el.innerHTML='<div class="properties">'+list.slice(0,9).map((p,i)=>card(p,i)).join('')+'</div>';if(count)count.textContent='Showing '+list.length+' propert'+(list.length===1?'y':'ies');document.getElementById('empty').style.display='none'}
 const SUPABASE_URL='https://udvanfsyrwzqvucmxxzk.supabase.co';const SUPABASE_KEY='sb_publishable_5ljhu_B4JWpAg7AEcflZpg_3x4Mk5E_';async function loadProperties(){const el=document.getElementById('properties'),empty=document.getElementById('empty');const type=document.getElementById('type').value,price=document.getElementById('price').value,currency=document.getElementById('currency').value,beds=document.getElementById('beds').value,baths=document.getElementById('baths').value,hood=document.getElementById('hood').value;const hasFilters=!!(type||price||beds||baths||hood);const cacheKey='wb_home_'+JSON.stringify([state.mode,type,price,currency,beds,baths,hood]);let cached=null;try{cached=JSON.parse(localStorage.getItem(cacheKey)||'null')}catch{}const matches=p=>(!type||String(p.property_type||'').toLowerCase().includes(type.toLowerCase())||String(p.title||'').toLowerCase().includes(type.toLowerCase()))&&(!price||(p.currency===currency&&Number(p.price)<=Number(price)))&&(!beds||Number(p.bedrooms||0)>=Number(beds.replace('+','')))&&(!baths||Number(p.bathrooms||0)>=Number(baths.replace('+','')))&&(!hood||String(p.neighborhood||'').toLowerCase().includes(hood.toLowerCase()));if(Array.isArray(cached)&&cached.length){renderList(cached)}else if(hasFilters){const instant=INSTANT_LISTINGS.filter(p=>p.status===state.mode&&matches(p));renderList(instant)}else{renderList(INSTANT_LISTINGS)}try{const p=new URLSearchParams({select:'id,slug,title,price,currency,status,property_type,neighborhood,bedrooms,bathrooms,construction_size,lot_size,featured_image,og_image,images,archived',status:'eq.'+state.mode,archived:'eq.false',order:'created_at.desc'});if(type)p.set('property_type','ilike.*'+type+'*');if(price){p.set('currency','eq.'+currency);p.set('price','lte.'+price)}if(beds)p.set('bedrooms','gte.'+beds.replace('+',''));if(baths)p.set('bathrooms','gte.'+baths.replace('+',''));if(hood)p.set('neighborhood','ilike.*'+hood+'*');const r=await fetch(SUPABASE_URL+'/rest/v1/properties?'+p.toString(),{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY},cache:'default'});if(!r.ok)throw new Error('Supabase request failed: '+r.status);const rows=await r.json();const list=Array.isArray(rows)?rows.map(x=>({...x,images:Array.isArray(x.images)?x.images:[]})):[];if(!list.length){if(hasFilters){el.innerHTML='';empty.style.display='block'}try{localStorage.setItem(cacheKey,'[]')}catch{}return}try{localStorage.setItem(cacheKey,JSON.stringify(list))}catch{}renderList(list)}catch(e){if(!cached?.length&&!hasFilters)renderList(INSTANT_LISTINGS)}}
-document.getElementById('nav').classList.remove('scrolled');window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>40));loadProperties();
+document.getElementById('nav').classList.remove('scrolled');window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>40),{passive:true});document.querySelectorAll('[data-listing-mode]').forEach(button=>button.addEventListener('click',()=>{state.mode=button.dataset.listingMode;document.querySelectorAll('[data-listing-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));loadProperties()}));const reset=document.getElementById('reset-search');if(reset)reset.addEventListener('click',()=>{['type','currency','price','beds','baths','hood'].forEach(id=>{const el=document.getElementById(id);if(el)el.selectedIndex=0});updatePriceOptions();loadProperties()});loadProperties();
 </script>
 <script>
 (function(){const nodes=document.querySelectorAll('.sectionhead,.subhead,.feature,.step,.resource,.faq,.about-copy,.portrait-frame,.contactgrid,.browse-types .type-grid');nodes.forEach(el=>el.setAttribute('data-reveal',''));if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){nodes.forEach(el=>el.classList.add('is-visible'));return}document.documentElement.classList.add('reveal-ready');const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});nodes.forEach(el=>io.observe(el))})();
 </script>
-<script>const mt=document.getElementById("mobile-toggle"),mm=document.getElementById("mobile-menu");if(mt&&mm){mt.addEventListener("click",()=>{const open=mm.classList.toggle("open");mt.setAttribute("aria-expanded",String(open));mt.textContent=open?"Close ×":"Menu ☰"});mm.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mm.classList.remove("open");mt.setAttribute("aria-expanded","false");mt.textContent="Menu ☰"}));}</script></body></html>
+<script>const mt=document.getElementById("mobile-toggle"),mm=document.getElementById("mobile-menu");if(mt&&mm){mt.addEventListener("click",()=>{const open=mm.classList.toggle("open");mt.setAttribute("aria-expanded",String(open));mt.textContent=open?"Close ×":"Menu ☰"});mm.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mm.classList.remove("open");mt.setAttribute("aria-expanded","false");mt.textContent="Menu ☰"}));}</script>
+<script>
+(function(){
+ const form=document.getElementById('home-lead-form');if(!form)return;
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button=form.querySelector('button'),status=document.getElementById('home-lead-status');
+  const payload=Object.fromEntries(new FormData(form).entries());
+  button.disabled=true;button.textContent='Sending…';status.className='home-lead-status';status.textContent='Sending your enquiry securely…';
+  try{
+   const response=await fetch('/api/property-inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Please try again.');
+   form.reset();status.className='home-lead-status success';status.textContent=result.notifications?.visitor?'Your message is in. A confirmation email is on its way.':'Your message is in. We’ll follow up directly.';
+  }catch(error){status.className='home-lead-status failure';status.textContent=error.message||'Something went wrong. Please try again.';}
+  finally{button.disabled=false;button.innerHTML='Send your enquiry <span aria-hidden="true">↗</span>';}
+ });
+})();
+</script>
+<script>
+(function(){
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const bar=document.createElement('div');bar.className='wb-page-progress';bar.setAttribute('aria-hidden','true');bar.innerHTML='<span></span>';document.body.appendChild(bar);
+ let ticking=false;
+ function progress(){const max=document.documentElement.scrollHeight-innerHeight;document.documentElement.style.setProperty('--wb-progress',max>0?String(Math.min(1,scrollY/max)):'0');ticking=false}
+ window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(progress);ticking=true}},{passive:true});progress();
+ if(reduce)return;
+ const hero=document.querySelector('.hero'),object=document.querySelector('.wb-hero-object');
+ if(hero&&object&&fine){
+  let frame=0,px=0,py=0;
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;if(!frame)frame=requestAnimationFrame(()=>{object.style.setProperty('--wb-x',(px*13).toFixed(1)+'px');object.style.setProperty('--wb-y',(py*10).toFixed(1)+'px');object.style.setProperty('--wb-rx',(py*-5).toFixed(2)+'deg');object.style.setProperty('--wb-ry',(px*7).toFixed(2)+'deg');frame=0})},{passive:true});
+  hero.addEventListener('pointerleave',()=>{object.style.setProperty('--wb-x','0px');object.style.setProperty('--wb-y','0px');object.style.setProperty('--wb-rx','0deg');object.style.setProperty('--wb-ry','0deg')},{passive:true});
+ }
+ const grid=document.getElementById('properties');
+ if(grid){
+  const revealCards=()=>{const cards=grid.querySelectorAll('.properties .card');cards.forEach((card,i)=>{card.classList.add('wb-card-enter');card.style.transitionDelay=Math.min(i,8)*55+'ms'});if(!('IntersectionObserver'in window)){cards.forEach(c=>c.classList.add('wb-card-visible'));return}const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('wb-card-visible');io.unobserve(entry.target)}}),{threshold:.08});cards.forEach(c=>io.observe(c))};
+  new MutationObserver(()=>requestAnimationFrame(revealCards)).observe(grid,{childList:true,subtree:true});
+  revealCards();
+  if(fine)grid.addEventListener('pointermove',e=>{const card=e.target.closest('.card');if(!card)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.setProperty('--tilt-y',((x-.5)*5).toFixed(2)+'deg');card.style.setProperty('--tilt-x',((.5-y)*4).toFixed(2)+'deg');card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%')},{passive:true});
+  grid.addEventListener('pointerout',e=>{const card=e.target.closest('.card');if(card&&!card.contains(e.relatedTarget)){card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg')}},{passive:true});
+ }
+ document.querySelectorAll('img').forEach(img=>{if(!img.hasAttribute('decoding'))img.decoding='async';if(!img.closest('.hero')&&!img.hasAttribute('loading'))img.loading='lazy'});
+})();
+</script></body></html>
