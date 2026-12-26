@@ -48,5 +48,10 @@
       "source": "/",
       "destination": "/home.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 15
+    }
+  }
 }
