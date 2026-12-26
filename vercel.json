@@ -53,5 +53,6 @@
     "api/*.js": {
       "maxDuration": 15
     }
-  }
+  },
+  "outputDirectory": "public"
 }
