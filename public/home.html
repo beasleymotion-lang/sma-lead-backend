@@ -127,6 +127,56 @@ body{overflow-x:hidden}
 .searchbox{border:1px solid rgba(59,42,32,.08);border-radius:8px;backdrop-filter:blur(16px)}
 .field select{min-height:44px}.go{min-height:44px;border-radius:3px}
 @media(max-width:600px){.listing-toolbar{align-items:flex-start}.listing-tools{width:100%;justify-content:space-between}}
+
+/* Immersive interaction layer: depth without heavyweight 3D dependencies */
+:root{--wb-ease:cubic-bezier(.2,.75,.15,1)}
+.hero{isolation:isolate;min-height:min(900px,94svh)}
+.hero .wrap{max-width:1280px}
+.hero .wrap>h1,.hero .wrap>.eyebrow,.hero .wrap>p,.hero .wrap>.actions{max-width:690px}
+.hero .wrap>h1{font-size:clamp(58px,7.4vw,104px);text-wrap:balance}
+.hero:before{z-index:0;opacity:.55;transform:scale(1.04);animation:wbHeroDrift 24s ease-in-out infinite alternate}
+.hero:after{z-index:1}
+.wb-hero-object{position:absolute;z-index:2;right:clamp(4%,calc((100vw - 1280px)/2 + 34px),10%);top:50%;width:clamp(230px,28vw,390px);height:clamp(330px,38vw,500px);transform:translateY(-43%);perspective:1100px;pointer-events:none;filter:drop-shadow(0 38px 65px rgba(0,0,0,.28));animation:wbObjectIn 1.4s var(--wb-ease) .2s both}
+.wb-hero-object .wb-arch{position:absolute;inset:8% 10% 4%;border:1px solid rgba(232,207,164,.72);border-radius:48% 48% 3px 3px;transform:rotateY(-13deg) rotateX(3deg);background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.015));box-shadow:inset 0 0 70px rgba(224,188,128,.08),0 25px 60px rgba(0,0,0,.15)}
+.wb-hero-object .wb-arch:before,.wb-hero-object .wb-arch:after{content:"";position:absolute;inset:7% 8%;border:1px solid rgba(232,207,164,.32);border-radius:48% 48% 2px 2px}
+.wb-hero-object .wb-arch:after{inset:15% 17%;border-color:rgba(232,207,164,.18)}
+.wb-hero-object .wb-orbit{position:absolute;width:115%;height:42%;left:-8%;top:28%;border:1px solid rgba(226,194,139,.65);border-radius:50%;transform:rotate(-28deg) rotateY(55deg);animation:wbOrbit 18s linear infinite}
+.wb-hero-object .wb-orbit:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#e2c28b;box-shadow:0 0 22px 7px rgba(226,194,139,.38);left:12%;top:13%}
+.wb-hero-object .wb-core{position:absolute;width:34%;aspect-ratio:1;left:33%;top:32%;border-radius:50%;background:radial-gradient(circle at 32% 27%,#f4e5c8 0,#c49a60 22%,#765638 54%,#32251b 78%);box-shadow:inset -18px -18px 34px rgba(0,0,0,.38),0 22px 65px rgba(0,0,0,.28);animation:wbFloat 7s ease-in-out infinite}
+.wb-hero-object .wb-object-caption{position:absolute;bottom:0;left:0;right:0;text-align:center;color:rgba(255,255,255,.74);font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
+.wb-scroll-cue{position:absolute;z-index:3;right:34px;bottom:30px;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.7);font:9px 'IBM Plex Mono',monospace;letter-spacing:.17em;text-transform:uppercase}
+.wb-scroll-cue:after{content:"";display:block;width:54px;height:1px;background:rgba(255,255,255,.65);transform-origin:left;animation:wbCue 2s ease-in-out infinite}
+.wb-progress{position:fixed;z-index:100;left:0;top:0;width:100%;height:2px;pointer-events:none;background:transparent}
+.wb-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#b18a52,#e4c894);transform:scaleX(0);transform-origin:left}
+.nav .links a{position:relative}
+.nav .links a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:currentColor;transition:right .35s var(--wb-ease)}
+.nav .links a:hover:after{right:0}
+.btn,.go,.listing-tabs button,.listing-tools button,.mobile-toggle{position:relative;overflow:hidden}
+.btn:before,.go:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.2) 48%,transparent 72%);transform:translateX(-120%);transition:transform .7s var(--wb-ease);pointer-events:none}
+.btn:hover:before,.go:hover:before{transform:translateX(120%)}
+.properties .card{transform-style:preserve-3d;will-change:transform;transition:transform .45s var(--wb-ease),box-shadow .45s var(--wb-ease)}
+.properties .card:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.2),transparent 55%);transition:opacity .3s}
+.properties .card:hover:after{opacity:1}
+.properties .card .cardbody{transform:translateZ(18px)}
+.properties .card .cardimg img{will-change:transform}
+.tile{transform-style:preserve-3d}
+.tilebody{transform:translateZ(12px)}
+[data-reveal]{transition-delay:var(--reveal-delay,0ms)}
+.wb-lightbox{position:fixed;z-index:200;inset:0;background:rgba(14,12,10,.96);display:grid;place-items:center;padding:28px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;backdrop-filter:blur(18px)}
+.wb-lightbox.open{opacity:1;visibility:visible}
+.wb-lightbox img{max-width:min(94vw,1500px);max-height:86vh;object-fit:contain;box-shadow:0 30px 100px rgba(0,0,0,.4);transform:scale(.96);transition:transform .45s var(--wb-ease)}
+.wb-lightbox.open img{transform:scale(1)}
+.wb-lightbox button{position:absolute;top:24px;right:28px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:white;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
+@keyframes wbHeroDrift{from{transform:scale(1.04) translate3d(-.5%,0,0)}to{transform:scale(1.1) translate3d(.8%,-1%,0)}}
+@keyframes wbObjectIn{from{opacity:0;transform:translate3d(0,-38%,0) rotateY(12deg)}to{opacity:1;transform:translate3d(0,-43%,0) rotateY(0)}}
+@keyframes wbOrbit{to{transform:rotate(332deg) rotateY(55deg)}}
+@keyframes wbFloat{0%,100%{transform:translateY(-8px) translateZ(20px)}50%{transform:translateY(10px) translateZ(45px)}}
+@keyframes wbCue{0%,100%{transform:scaleX(.45);opacity:.45}50%{transform:scaleX(1);opacity:1}}
+@media(max-width:900px){.wb-hero-object{right:1%;top:52%;width:230px;height:330px;opacity:.65}.hero .wrap>h1,.hero .wrap>p{max-width:640px}.hero:after{background:linear-gradient(90deg,rgba(12,10,8,.88),rgba(12,10,8,.48) 72%,rgba(12,10,8,.38))}}
+@media(max-width:620px){.hero{min-height:820px;min-height:88svh}.wb-hero-object{width:155px;height:225px;right:-2%;top:34%;opacity:.34}.wb-scroll-cue{display:none}.hero .wrap>h1{font-size:clamp(54px,15vw,76px);max-width:95%}.hero .wrap>p{font-size:15px;max-width:90%}.hero-bottom{bottom:20px}.properties .card{will-change:auto}}
+@media(hover:none),(pointer:coarse){.properties .card{transform:none!important}.wb-hero-object .wb-orbit{animation-duration:28s}}
+@media(prefers-reduced-motion:reduce){.wb-hero-object,.wb-hero-object *,.hero:before,.wb-scroll-cue:after{animation:none!important}.properties .card{transform:none!important;will-change:auto}}
+
 </style>
 </head>
 <body>
