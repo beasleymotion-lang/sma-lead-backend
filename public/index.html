@@ -399,6 +399,13 @@ body{background:var(--paper);color:var(--ink);letter-spacing:-.012em}
 @media(max-width:480px){.hero .actions{display:grid;grid-template-columns:1fr 1fr}.hero .actions .btn{padding:0 10px;font-size:11px}.browse-types .type-grid,.tilegrid{grid-template-columns:1fr}.browse-types a{min-height:140px}.cardimg{height:270px}.portrait-frame{min-height:390px}.footerin{gap:16px}}
 @media(prefers-reduced-motion:reduce){.hero:before,.wb-hero-object,.wb-orbit,.wb-core{animation:none!important}.card,.tile,.portrait-frame img,.browse-types a{transition:none!important}.card:hover,.tile:hover,.browse-types a:hover{transform:none}}
 </style>
+<style id="wb-portrait-native-resolution">
+/* Keep the original portrait close to its native pixel size instead of enlarging a low-resolution source. */
+.portrait-frame{display:flex;align-items:center;justify-content:center;padding:24px 24px 76px}
+.portrait-frame img{position:absolute;inset:auto;left:50%;top:48%;right:auto;bottom:auto;width:320px;height:396px;max-width:calc(100% - 48px);max-height:calc(100% - 105px);object-fit:contain;object-position:center;transform:translate(-50%,-50%);filter:contrast(1.045) saturate(1.025);box-shadow:0 18px 50px rgba(0,0,0,.2)}
+.portrait-frame:hover img{transform:translate(-50%,-50%) scale(1.012)}
+@media(max-width:700px){.portrait-frame{padding-bottom:72px}.portrait-frame img{top:47%;max-height:calc(100% - 100px)}}
+</style>
 </head>
 <body>
 <nav class="nav" id="nav"><div class="wrap navin"><a class="brand" href="/">WithBeasley</a><div class="links"><a href="/">Home</a><a href="/properties">Properties</a><a href="/properties?type=Land">Land</a><a href="/buy">Buy</a><a href="/sell">Sell</a><a href="/rent">Rent</a><a href="/neighborhoods">Neighborhoods</a><a href="/guides">Guides</a></div><a class="navcta" href="#contact">Contact</a><button class="mobile-toggle" id="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu ☰</button><div class="mobile-menu" id="mobile-menu"><a href="/">Home</a><a href="/properties">All properties</a><a href="/properties?type=House">Homes</a><a href="/properties?type=Land">Land</a><a href="/properties?status=for_rent">Rentals</a><a href="/buy">Buy</a><a href="/sell">Sell</a><a href="/neighborhoods">Neighborhoods</a><a href="/guides">Guides</a><a href="#contact">Contact</a></div></div></nav>
