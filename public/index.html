@@ -633,8 +633,8 @@ document.getElementById('nav').classList.remove('scrolled');window.addEventListe
  const showToast=message=>{if(!toast)return;toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)};
  document.addEventListener('click',e=>{
   const save=e.target.closest('[data-wb-save]'),compare=e.target.closest('[data-wb-compare]');
-  if(save)showToast(save.getAttribute('aria-pressed')==='true'?'Home saved to your shortlist':'Home removed from your shortlist');
-  if(compare)showToast(compare.getAttribute('aria-pressed')==='true'?'Added to property comparison':'Removed from comparison');
+  if(save)showToast(save.getAttribute('aria-pressed')==='true'?'Home removed from your shortlist':'Home saved to your shortlist');
+  if(compare)showToast(compare.getAttribute('aria-pressed')==='true'?'Removed from comparison':'Added to property comparison');
  },true);
  document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){
