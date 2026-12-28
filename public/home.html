@@ -816,7 +816,7 @@ function cleanTitle(value){let t=String(value||'San Miguel de Allende property')
 function firstImage(p){return p.og_image||p.featured_image||(Array.isArray(p.images)&&p.images[0]&&p.images[0].url)||''}
 function size(value){const n=Number(value);return Number.isFinite(n)&&n>0?n.toLocaleString('en-US')+' m²':''}
 function card(p,index=0){const img=firstImage(p),key=String(p.id??p.slug??''),saved=wbSaved.has(key),compared=wbCompare.includes(key),title=cleanTitle(p.title),facts=[];if(p.bedrooms)facts.push(esc(p.bedrooms)+' beds');if(p.bathrooms)facts.push(esc(p.bathrooms)+' baths');const area=p.construction_size||p.lot_size;if(area)facts.push(size(area));const rent=isRental(p);return '<article class="card" data-property-key="'+esc(key)+'"><a class="card-main" href="/properties/'+encodeURIComponent(p.slug||p.id)+'">'+(img?'<div class="cardimg"><img src="'+esc(img)+'" alt="'+esc(title)+'" '+(index<3?'fetchpriority="high" loading="eager"':'loading="lazy"')+' decoding="async"></div>':'')+(rent?'<span class="badge wb-rent-badge">FOR RENT</span>':'')+'<div class="cardbody"><div class="price tabular">'+money(p.price,p.currency)+(rent?' <small>/ mo</small>':'')+'</div><div class="cardtitle">'+esc(title)+'</div><div class="meta">'+esc(p.neighborhood||'San Miguel de Allende')+(facts.length?' · '+facts.join(' · '):'')+'</div></div></a><div class="wb-card-actions"><button type="button" data-wb-save="'+esc(key)+'" aria-pressed="'+saved+'">'+(saved?'♥ Saved':'♡ Save')+'</button><button type="button" data-wb-compare="'+esc(key)+'" aria-pressed="'+compared+'">'+(compared?'✓ Added':'＋ Compare')+'</button></div></article>'}function normalizedValue(value){return String(value??'').toLowerCase().trim().replace(/[\\s-]+/g,'_')}
-function isRental(p){const status=normalizedValue(p.status),type=normalizedValue(p.property_type??p.type);return /(^|_)(for_)?rent(al)?($|_)/.test(status)||/(^|_)(lease|leased)($|_)/.test(status)||/(^|_)(for_)?rent(al)?($|_)/.test(type)||/(^|_)(lease|leased)($|_)/.test(type)}
+function isRental(p){const status=normalizedValue(p.status),type=normalizedValue(p.property_type??p.type),title=normalizedValue(p.title);return /(^|_)(for_)?rent(al)?($|_)/.test(status)||/(^|_)(lease|leased)($|_)/.test(status)||/(^|_)(for_)?rent(al)?($|_)/.test(type)||/(^|_)(lease|leased)($|_)/.test(type)||/(^|_)(rent|rental|lease|leased)($|_)/.test(title)}
 function propertyCategory(p){const type=normalizedValue(p.property_type??p.type),title=normalizedValue(p.title),text=type+' '+title;if(isRental(p))return 'rentals';if(/land|lot|lote|terreno|parcel|acreage|hectare|hectarea|development_land|development_parcel/.test(text))return 'land';if(/commercial|retail|hospitality|mixed_use|mixeduse|hotel|restaurant|office|warehouse|industrial|investment_property/.test(text))return 'commercial';if(/house|home|residence|residential|villa|condo|condominium|apartment|casita|casa|quinta|townhouse|duplex|penthouse/.test(text))return 'homes';return 'commercial'}
 let wbCurrentRows=[];
 function renderList(list){
@@ -833,7 +833,30 @@ function renderList(list){
  const allLink=root.parentElement?.querySelector('.wb-collection-jumps [data-jump-all]');if(allLink)allLink.textContent='All ('+String(visible.length).padStart(2,'0')+')';if(count)count.textContent=visible.length+' total matching properties · '+currentCurrency;
  const savedCount=document.getElementById('wb-saved-count');if(savedCount)savedCount.textContent=wbSaved.size;const compareCount=document.getElementById('wb-compare-count');if(compareCount)compareCount.textContent=wbCompare.length+' properties selected';const dock=document.getElementById('wb-compare-dock');if(dock)dock.hidden=!wbCompare.length;if(typeof updateShortlistDrawer==='function')updateShortlistDrawer();
 }
-const SUPABASE_URL='https://udvanfsyrwzqvucmxxzk.supabase.co';const SUPABASE_KEY='sb_publishable_5ljhu_B4JWpAg7AEcflZpg_3x4Mk5E_';async function loadProperties(){const seq=++wbLoadSequence,mode='all',key='wb_home_v4_all';let cached=null;try{cached=JSON.parse(localStorage.getItem(key)||'null')}catch{}if(Array.isArray(cached))renderList(cached);else renderList(INSTANT_LISTINGS);try{const params=new URLSearchParams({select:'id,slug,title,price,currency,status,property_type,neighborhood,bedrooms,bathrooms,construction_size,lot_size,featured_image,og_image,archived',archived:'eq.false',order:'created_at.desc',limit:'500'});const r=await fetch(SUPABASE_URL+'/rest/v1/properties?'+params.toString(),{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY},cache:'no-store'});if(!r.ok)throw new Error('Supabase request failed: '+r.status);const rows=await r.json();if(seq!==wbLoadSequence)return;const list=Array.isArray(rows)?rows.map(x=>({...x,images:Array.isArray(x.images)?x.images:[]})):[];try{localStorage.setItem(key,JSON.stringify(list))}catch{}renderList(list)}catch(e){if(seq!==wbLoadSequence)return;if(!Array.isArray(cached))renderList(INSTANT_LISTINGS);const c=document.getElementById('listing-count');if(c)c.title='Showing the local fallback while the live property feed reconnects.'}}
+const SUPABASE_URL='https://udvanfsyrwzqvucmxxzk.supabase.co';const SUPABASE_KEY='sb_publishable_5ljhu_B4JWpAg7AEcflZpg_3x4Mk5E_';async function loadProperties(){
+ const seq=++wbLoadSequence,key='wb_home_v4_all';let cached=null;
+ try{cached=JSON.parse(localStorage.getItem(key)||'null')}catch{}
+ if(Array.isArray(cached))renderList(cached);else renderList(INSTANT_LISTINGS);
+ try{
+  const params=new URLSearchParams({select:'id,slug,title,price,currency,status,property_type,neighborhood,bedrooms,bathrooms,construction_size,lot_size,featured_image,og_image,archived',archived:'eq.false',order:'created_at.desc',limit:'500'});
+  const rows=[];let offset=0;
+  while(true){
+   params.set('offset',String(offset));
+   const response=await fetch(SUPABASE_URL+'/rest/v1/properties?'+params.toString(),{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY},cache:'no-store'});
+   if(!response.ok)throw new Error('Supabase request failed: '+response.status);
+   const page=await response.json();if(!Array.isArray(page))throw new Error('Unexpected Supabase response');
+   rows.push(...page);if(page.length<500)break;offset+=page.length;
+  }
+  if(seq!==wbLoadSequence)return;
+  const list=rows.map(x=>({...x,images:Array.isArray(x.images)?x.images:[]}));
+  try{localStorage.setItem(key,JSON.stringify(list))}catch{}
+  renderList(list);
+ }catch(error){
+  if(seq!==wbLoadSequence)return;
+  if(!Array.isArray(cached))renderList(INSTANT_LISTINGS);
+  const status=document.getElementById('listing-count');if(status)status.title='Showing the local fallback while the live property feed reconnects.';
+ }
+}
 document.getElementById('nav').classList.remove('scrolled');window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>40),{passive:true});document.querySelectorAll('[data-listing-mode]').forEach(button=>{button.hidden=true;button.setAttribute('aria-hidden','true')});const reset=document.getElementById('reset-search');if(reset)reset.addEventListener('click',()=>{['type','currency','price','beds','baths','hood'].forEach(id=>{const el=document.getElementById(id);if(el)el.selectedIndex=0});updatePriceOptions();renderList(wbCurrentRows)});loadProperties();
 </script>
 <script>
