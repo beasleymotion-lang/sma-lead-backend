@@ -6,6 +6,8 @@
 <title>WithBeasley | Find Your Place in San Miguel de Allende</title>
 <meta name="description" content="Discover homes, land and property opportunities in San Miguel de Allende with a more personal local perspective.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#3b2a20;--paper:#fff;--paper2:#f6f1e9;--gold:#b18a52;--gold2:#d2b27b;--white:#fff;--line:rgba(59,42,32,.13)}
@@ -485,10 +487,157 @@ html{scroll-padding-top:100px}body{background:var(--wb-limestone)}.nav{padding:1
 @media(prefers-reduced-motion:reduce){.wb-shortlist-drawer,.wb-shortlist-backdrop,.wb-faq-toggle span{transition:none!important}.wb-shortlist-drawer{transform:none;display:none}.wb-shortlist-drawer.open{display:flex}}
 
 /* Motion contract: transitions stay on compositor friendly properties. */
-*,*::before,*::after{transition-property:transform,opacity,clip-path!important}
+/* Component-specific motion only. Avoid a global transition override. */
 .hero{animation:none!important}
 :focus-visible{outline:2px solid var(--wb-terracotta);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important;scroll-snap-type:none!important}}
+</style>
+
+<style id="wb-2027-cinematic-system">
+:root{--wb-limestone:#f7f5f0;--wb-obsidian:#161513;--wb-terracotta:#b55338;--wb-gold:#b89a70;--wb-serif:"Cormorant Garamond","Instrument Serif",Georgia,serif;--wb-sans:"Plus Jakarta Sans",Manrope,Arial,sans-serif;--wb-mono:"JetBrains Mono","IBM Plex Mono",monospace;--wb-hairline:rgba(22,21,19,.16);--wb-glass:rgba(247,245,240,.78);--wb-motion:cubic-bezier(.2,.72,.16,1)}
+
+html{scroll-padding-top:24px;background:var(--wb-limestone)}
+body{background:var(--wb-limestone);color:var(--wb-obsidian);font-family:var(--wb-sans)}
+body:after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.028;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+.nav{display:none!important}
+.hero{min-height:100svh;isolation:isolate;background-position:center 48%;background-attachment:scroll}
+.hero:before{background:linear-gradient(90deg,rgba(17,16,14,.68),rgba(17,16,14,.18) 65%,rgba(17,16,14,.3));opacity:1}
+.hero:after{background:linear-gradient(0deg,rgba(17,16,14,.5),transparent 45%)}
+.hero .wrap{padding-top:6vh;padding-bottom:12vh}
+.hero .eyebrow{font:500 10px var(--wb-mono);letter-spacing:.22em;color:#e1c7a1}
+.hero h1{font:400 clamp(70px,10.2vw,150px)/.86 var(--wb-serif);letter-spacing:-.055em;max-width:1000px;margin:30px 0;text-wrap:balance}
+.hero h1 em{color:#e2c39a;font-style:italic}
+.hero p{font:400 clamp(14px,1.3vw,17px)/1.85 var(--wb-sans);max-width:470px}
+.btn{font:600 10px var(--wb-mono);letter-spacing:.08em;text-transform:uppercase;padding:17px 22px;border-radius:0}
+.btn.gold{background:var(--wb-terracotta)}
+.btn.outline{border-color:rgba(255,255,255,.55)}
+.wb-hero-object{opacity:.72;right:8%;width:clamp(180px,24vw,330px);height:clamp(280px,34vw,440px)}
+.wb-coordinate{position:fixed;z-index:65;left:32px;top:28px;display:flex;gap:22px;align-items:flex-start;color:#fff;mix-blend-mode:difference;font:500 9px/1.7 var(--wb-mono);letter-spacing:.14em;pointer-events:none}
+.wb-coordinate span:first-child{font:500 11px var(--wb-sans);letter-spacing:.12em}
+.wb-atmosphere{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;opacity:.55;mix-blend-mode:screen}
+.wb-curtain{position:fixed;inset:0;z-index:1000;background:var(--wb-obsidian);color:var(--wb-limestone);display:flex;align-items:center;justify-content:center;transition:clip-path 1s var(--wb-motion),visibility 1s;clip-path:inset(0 0 0 0)}
+.wb-curtain.is-gone{clip-path:inset(0 0 100% 0);visibility:hidden;pointer-events:none}
+.wb-curtain-mark{font:500 11px var(--wb-mono);letter-spacing:.35em}
+.wb-curtain-bottom{position:absolute;bottom:30px;left:32px;right:32px;display:flex;justify-content:space-between;font:10px var(--wb-mono);letter-spacing:.12em;color:#b9ad9b}
+.wb-curtain-line{position:absolute;bottom:22px;left:32px;width:calc(100% - 64px);height:1px;background:rgba(255,255,255,.2);transform-origin:left}
+.wb-command{position:fixed;z-index:190;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:7px;background:rgba(22,21,19,.88);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(24px);box-shadow:0 14px 55px rgba(0,0,0,.2);border-radius:999px;max-width:calc(100vw - 32px);white-space:nowrap}
+.wb-command>a,.wb-command>button{appearance:none;border:0;background:transparent;color:rgba(255,255,255,.72);padding:12px 15px;border-radius:999px;text-decoration:none;font:600 9px var(--wb-mono);letter-spacing:.06em;cursor:pointer;transition:background .25s,color .25s;display:flex;align-items:center;gap:8px}
+.wb-command>a span,.wb-command>button span{font-size:8px;color:#b79c7a}
+.wb-command>a.is-active,.wb-command>a:hover,.wb-command>button:hover,.wb-command>button.is-active{background:var(--wb-limestone);color:var(--wb-obsidian)}
+.wb-command b{font:500 9px var(--wb-mono);color:#e2b59e}
+.wb-command-currency{display:flex;padding:3px;border-left:1px solid rgba(255,255,255,.18);margin-left:4px}
+.wb-command-currency button{border:0;background:transparent;color:#fff;padding:8px 9px;font:9px var(--wb-mono);cursor:pointer;border-radius:999px}
+.wb-command-currency button[aria-pressed=true]{background:var(--wb-terracotta)}
+.search{margin:-36px auto 0;max-width:1200px}
+.searchbox{background:rgba(247,245,240,.93);border:1px solid rgba(22,21,19,.13);border-radius:0;box-shadow:0 35px 90px rgba(22,21,19,.12);padding:24px}
+.field select,.field input{border-radius:0;background:transparent;border:0;border-bottom:1px solid var(--wb-hairline);padding:12px 4px;font:500 11px var(--wb-sans)}
+.field label{font:500 9px var(--wb-mono);color:#81796e}
+.go{background:var(--wb-obsidian);border-radius:0;font:500 10px var(--wb-mono);letter-spacing:.1em;text-transform:uppercase}
+.section{padding:clamp(90px,12vw,180px) 0}
+.sectionhead{align-items:end;border-bottom:1px solid var(--wb-hairline);padding-bottom:28px;margin-bottom:32px}
+.sectionhead h2,.subhead h2{font:400 clamp(50px,7vw,100px)/.9 var(--wb-serif);letter-spacing:-.045em}
+.sectionhead p,.subhead p{font:400 13px/1.9 var(--wb-sans);color:#716b62}
+.eyebrow,.section .eyebrow,.subhead .eyebrow{font:500 9px var(--wb-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--wb-terracotta)}
+.listing-toolbar{border-bottom:1px solid var(--wb-hairline);padding-bottom:20px}
+.listing-tabs{border-radius:0;background:transparent;border:1px solid var(--wb-hairline)}
+.listing-tabs button{border-radius:0;font:500 9px var(--wb-mono);letter-spacing:.1em;text-transform:uppercase}
+.listing-tabs button[aria-pressed=true]{background:var(--wb-obsidian)}
+.wb-advanced-property-suite{grid-template-columns:minmax(220px,1.3fr) minmax(150px,.7fr) auto auto;border:0;border-bottom:1px solid var(--wb-hairline);padding:15px 0;margin:0 0 24px}
+.wb-advanced-property-suite label span{font:500 9px var(--wb-mono)}
+.wb-advanced-property-suite input,.wb-advanced-property-suite select{border-radius:0;border:0;border-bottom:1px solid var(--wb-hairline);background:transparent}
+.properties{grid-template-columns:1.14fr .86fr;gap:34px 22px;align-items:start}
+.properties .card{border:0;border-radius:0;background:transparent;box-shadow:none;position:relative;overflow:visible}
+.properties .card:nth-child(5n+1){grid-row:span 1}
+.properties .card:nth-child(5n+1) .cardimg{aspect-ratio:1.18/1}
+.properties .card:nth-child(5n+2){margin-top:76px}
+.properties .card:nth-child(5n+2) .cardimg{aspect-ratio:1.25/1}
+.cardimg{height:auto;aspect-ratio:1.25/1;position:relative;overflow:hidden;background:#ddd5c8}
+.cardimg img{transition:transform 1s var(--wb-motion);transform:scale(1.001)}
+.card:hover .cardimg img{transform:scale(1.055)}
+.card:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--wb-card-x,50%) var(--wb-card-y,50%),rgba(181,83,56,.17),transparent 70%);transition:opacity .35s}
+.card:hover:after{opacity:1}
+.cardbody{padding:16px 0 12px}
+.price{font:500 14px var(--wb-mono);color:var(--wb-obsidian)}
+.cardtitle{font:400 clamp(25px,3vw,38px)/.98 var(--wb-serif);letter-spacing:-.02em;margin:9px 0}
+.meta{font:10px var(--wb-mono);color:#7e766c;letter-spacing:.02em}
+.badge{left:12px;top:12px;background:rgba(22,21,19,.72);backdrop-filter:blur(12px);font:9px var(--wb-mono);letter-spacing:.1em}
+.wb-card-actions{border-top:1px solid var(--wb-hairline);padding-top:10px}
+.wb-card-actions button{font:9px var(--wb-mono);text-transform:uppercase;letter-spacing:.08em}
+.wb-district-stage{position:relative;overflow:hidden;background:var(--wb-obsidian);color:var(--wb-limestone);padding:clamp(75px,10vw,145px) max(28px,calc((100vw - 1280px)/2));display:grid;grid-template-columns:.72fr 1.28fr;gap:25px 6vw;isolation:isolate}
+.wb-stage-copy{max-width:430px;align-self:center;position:relative;z-index:2}
+.wb-stage-copy h2{font:400 clamp(56px,7.4vw,104px)/.84 var(--wb-serif);letter-spacing:-.05em;margin:25px 0}
+.wb-stage-copy h2 em{color:#d6a88e}
+.wb-stage-copy p{font:400 13px/1.9 var(--wb-sans);color:rgba(247,245,240,.62);max-width:350px}
+.wb-stage-stats{display:flex;gap:30px;margin-top:42px;border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
+.wb-stage-stats small{display:block;font:9px var(--wb-mono);color:#b69a7e;letter-spacing:.12em}
+.wb-stage-stats strong{display:block;margin-top:8px;font:400 22px var(--wb-serif)}
+.wb-map-wrap{position:relative;min-width:0;align-self:center}
+.wb-map{width:100%;max-height:560px;overflow:visible;color:#b7a996}
+.wb-zone{fill:rgba(247,245,240,.025);stroke:rgba(247,245,240,.35);stroke-width:1.1;cursor:pointer;transition:fill .3s,stroke .3s}
+.wb-zone:hover,.wb-zone.is-selected{fill:url(#wb-map-fill);stroke:#d18b70;stroke-width:2}
+.wb-map-labels{fill:#d8cfc2;font:9px var(--wb-mono);letter-spacing:1.4px;pointer-events:none}
+.wb-map-points{fill:#d18b70;pointer-events:none}
+.wb-map-legend{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.18);padding-top:12px;color:rgba(247,245,240,.45);font:8px var(--wb-mono);letter-spacing:.12em}
+.wb-district-list{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid rgba(255,255,255,.18);margin-top:26px}
+.wb-district-list button{border:0;border-right:1px solid rgba(255,255,255,.12);background:transparent;color:rgba(247,245,240,.6);text-align:left;padding:18px 12px 8px 0;cursor:pointer;font:500 11px var(--wb-sans)}
+.wb-district-list button span{display:block;color:#bd947d;font:9px var(--wb-mono);margin-bottom:10px}
+.wb-district-list button small{display:block;color:rgba(247,245,240,.4);font:9px var(--wb-mono);margin-top:6px}
+.wb-district-list button.is-active{color:#fff}
+.wb-dossier,.wb-concierge{position:fixed;inset:0;z-index:400;visibility:hidden;pointer-events:none}
+.wb-dossier.is-open,.wb-concierge.is-open{visibility:visible;pointer-events:auto}
+.wb-dossier-backdrop,.wb-concierge-backdrop{position:absolute;inset:0;border:0;background:rgba(10,9,8,.68);opacity:0;transition:opacity .4s;backdrop-filter:blur(8px)}
+.wb-dossier.is-open .wb-dossier-backdrop,.wb-concierge.is-open .wb-concierge-backdrop{opacity:1}
+.wb-dossier-panel,.wb-concierge-panel{position:absolute;right:0;top:0;bottom:0;width:min(760px,100%);overflow:auto;background:var(--wb-limestone);padding:clamp(25px,5vw,64px);transform:translateX(102%);transition:transform .55s var(--wb-motion)}
+.wb-dossier.is-open .wb-dossier-panel,.wb-concierge.is-open .wb-concierge-panel{transform:translateX(0)}
+.wb-dossier-close{position:absolute;right:22px;top:20px;width:42px;height:42px;border:1px solid var(--wb-hairline);background:transparent;font:300 25px var(--wb-sans);cursor:pointer;z-index:3}
+.wb-dossier-hero{width:100%;aspect-ratio:16/10;object-fit:cover;background:#e6dfd4;margin:36px 0 24px}
+.wb-dossier-title{font:400 clamp(38px,5vw,64px)/.95 var(--wb-serif);margin:14px 0}
+.wb-dossier-price{font:500 13px var(--wb-mono);color:var(--wb-terracotta)}
+.wb-dossier-facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--wb-hairline);margin:25px 0}
+.wb-dossier-facts span{padding:16px 8px 16px 0;font:10px var(--wb-mono);color:#6f685e}
+.wb-dossier-facts strong{display:block;font:400 21px var(--wb-serif);color:var(--wb-obsidian);margin-top:6px}
+.wb-dossier-actions{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.wb-dossier-actions a,.wb-dossier-actions button{padding:14px 18px;background:var(--wb-obsidian);color:white;border:0;font:9px var(--wb-mono);letter-spacing:.08em;text-transform:uppercase}
+.wb-dossier-actions a:last-child{background:var(--wb-terracotta)}
+.wb-dossier-note{font:12px/1.8 var(--wb-sans);color:#777064}
+.wb-concierge-panel{width:min(540px,100%);background:var(--wb-obsidian);color:var(--wb-limestone)}
+.wb-concierge-panel h2{font:400 clamp(54px,7vw,78px)/.9 var(--wb-serif);margin:25px 0}
+.wb-concierge-panel>p{font:13px/1.8 var(--wb-sans);color:rgba(247,245,240,.62)}
+.wb-prompt-chips{display:flex;flex-wrap:wrap;gap:7px;margin:28px 0}
+.wb-prompt-chips button{border:1px solid rgba(255,255,255,.2);background:transparent;color:#e6d9c8;padding:10px 12px;font:9px var(--wb-mono);cursor:pointer}
+#wb-natural-search label{display:block;font:9px var(--wb-mono);letter-spacing:.14em;color:#c49a82;margin:20px 0 9px}
+#wb-natural-query{width:100%;resize:vertical;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:white;padding:15px;font:12px/1.7 var(--wb-sans);border-radius:0}
+.wb-concierge-submit{margin-top:10px;width:100%;padding:16px;background:var(--wb-terracotta);color:white;border:0;font:10px var(--wb-mono);text-transform:uppercase;cursor:pointer}
+.wb-concierge-response{margin-top:22px;padding:16px;border-left:1px solid #b55338;color:rgba(247,245,240,.66);font:11px/1.8 var(--wb-sans)}
+.wb-concierge-whatsapp{display:inline-block;margin-top:22px;color:#e4b49d;font:9px var(--wb-mono);text-transform:uppercase}
+.wb-runway{width:100%;border-collapse:collapse;margin-top:20px}
+.wb-runway th{text-align:left;color:#8a8175;font:9px var(--wb-mono);letter-spacing:.12em;padding:12px;border-bottom:1px solid var(--wb-hairline)}
+.wb-runway td{padding:15px 12px;border-bottom:1px solid var(--wb-hairline);font:11px var(--wb-mono)}
+.wb-runway tr{cursor:pointer;transition:background .2s}
+.wb-runway tr:hover{background:rgba(181,83,56,.07)}
+.wb-runway-preview{position:fixed;z-index:350;width:220px;pointer-events:none;opacity:0;transform:translate3d(-999px,-999px,0);transition:opacity .2s}
+.wb-runway-preview img{width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:0 15px 40px #0003}
+.wb-runway-preview span{display:block;background:var(--wb-obsidian);color:white;padding:9px;font:9px var(--wb-mono)}
+.wb-estimator-section{background:#eae4da}
+.wb-estimator-panel{border-radius:0;box-shadow:none}
+.wb-estimator-panel input{accent-color:var(--wb-terracotta)}
+.wb-estimator-note{color:var(--wb-terracotta)}
+.wb-shortlist-drawer{background:var(--wb-limestone)}
+.wb-shortlist-head h2{font:400 44px var(--wb-serif)}
+.wb-shortlist-footer a{border-radius:0}
+.wb-shortlist-open{border-radius:0;background:transparent;border:1px solid var(--wb-hairline);color:var(--wb-obsidian)}
+.wb-cursor-pill{border-radius:0;background:var(--wb-obsidian);font:9px var(--wb-mono)}
+#empty{font:400 26px var(--wb-serif);color:#80776b;padding:65px 10px}
+#wb-fx-note{font:9px var(--wb-mono);letter-spacing:.04em}
+.about-replacement{background:#eee8df}
+.portrait-frame{min-height:440px;max-height:500px;background:#c8b9a5}
+.portrait-frame img{object-fit:cover;object-position:center 30%;max-height:500px}
+.portrait-fallback{display:none}
+.cta{border-radius:0;background:var(--wb-obsidian)}
+.footer{background:#11100e}
+@media(max-width:900px){.properties{grid-template-columns:1fr 1fr}.wb-district-stage{grid-template-columns:1fr;gap:28px}.wb-stage-copy{max-width:600px}.wb-map-wrap{max-width:700px;width:100%;margin:auto}.wb-district-list{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.wb-coordinate{left:16px;top:16px;font-size:8px}.wb-coordinate span:first-child{font-size:9px}.hero .wrap{padding-top:18vh}.hero .wrap>h1{font-size:clamp(64px,16vw,92px);max-width:95%}.wb-hero-object{opacity:.32;right:-10%;top:36%;width:210px;height:300px}.wb-command{left:12px;right:12px;bottom:10px;transform:none;max-width:none;overflow-x:auto;justify-content:flex-start;border-radius:4px;scrollbar-width:none}.wb-command::-webkit-scrollbar{display:none}.wb-command>a,.wb-command>button{padding:11px 12px;font-size:8px}.wb-command-currency button{padding:8px 7px}.properties{grid-template-columns:1fr;gap:34px}.properties .card:nth-child(5n+2){margin-top:0}.properties .card:nth-child(5n+1) .cardimg,.properties .card:nth-child(5n+2) .cardimg{aspect-ratio:1.16/1}.wb-district-list{grid-template-columns:repeat(2,1fr)}.wb-dossier-panel,.wb-concierge-panel{padding:65px 22px 100px}.wb-dossier-facts{grid-template-columns:repeat(2,1fr)}.wb-runway{min-width:580px}.wb-runway-wrap{overflow:auto}.section{padding:78px 0}body{padding-bottom:75px}.wb-coordinate span:nth-child(2){display:none}}
+@media(prefers-reduced-motion:reduce){.wb-curtain,.wb-dossier-panel,.wb-concierge-panel,.wb-dossier-backdrop,.wb-concierge-backdrop,.wb-zone{transition:none!important}.wb-curtain{display:none!important}}
 </style>
 </head>
 <body>
@@ -681,5 +830,62 @@ document.getElementById('nav').classList.remove('scrolled');window.addEventListe
 </script>
 <script id="wb-2027-live-enhancements">
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];try{wbPropertyIndex=JSON.parse(localStorage.getItem('wb_property_index')||'{}')}catch{wbPropertyIndex={}}INSTANT_LISTINGS.forEach(p=>{const k=String(p.id||p.slug);if(!wbPropertyIndex[k])wbPropertyIndex[k]=p});const back=$('#wb-shortlist-backdrop'),drawer=$('#wb-shortlist-drawer');const close=()=>{drawer.classList.remove('open');back.classList.remove('open');drawer.setAttribute('aria-hidden','true');back.setAttribute('aria-hidden','true');document.body.style.overflow=''};const open=()=>{updateShortlistDrawer();drawer.classList.add('open');back.classList.add('open');drawer.setAttribute('aria-hidden','false');back.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#wb-shortlist-close').focus()};$('#wb-shortlist-open')?.addEventListener('click',open);$('#wb-mobile-shortlist')?.addEventListener('click',open);$('#wb-shortlist-close')?.addEventListener('click',close);back?.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))close()});function updateShortlistDrawer(){const keys=[...wbSaved],items=keys.map(k=>({key:k,p:wbPropertyIndex[k]})).filter(x=>x.p),box=$('#wb-shortlist-items');if(!box)return;$('#wb-shortlist-total').textContent=keys.length;$('#wb-shortlist-nav-count').textContent=keys.length;$('#wb-mobile-shortlist-count').textContent=keys.length;box.innerHTML=items.length?items.map(({key,p})=>'<div class="wb-shortlist-item"><img src="'+esc(firstImage(p))+'" alt="" loading="lazy"><div><strong>'+esc(cleanTitle(p.title))+'</strong><span>'+esc(money(p.price,p.currency))+' · '+esc(p.neighborhood||'San Miguel')+'</span></div><button type="button" data-wb-remove-saved="'+esc(key)+'" aria-label="Remove saved property">×</button></div>').join(''):'<p class="wb-shortlist-empty">Your shortlist is empty. Save a property to keep it here while you explore.</p>';const summary=items.map(({p})=>cleanTitle(p.title)+' — '+money(p.price,p.currency)+' — '+(p.neighborhood||'San Miguel de Allende')).join('\n'),message='Hi Blaze, I would like to ask about these San Miguel properties:\n\n'+summary;$('#wb-shortlist-whatsapp').href='https://wa.me/12109157177?text='+encodeURIComponent(message);$('#wb-shortlist-email').href='mailto:beasleymotion@gmail.com?subject='+encodeURIComponent('My WithBeasley property shortlist')+'&body='+encodeURIComponent(message)}window.updateShortlistDrawer=updateShortlistDrawer;$('#wb-shortlist-items')?.addEventListener('click',e=>{const b=e.target.closest('[data-wb-remove-saved]');if(!b)return;wbSaved.delete(b.dataset.wbRemoveSaved);try{localStorage.setItem('wb_saved_homes',JSON.stringify([...wbSaved]))}catch{}renderList(wbCurrentRows)});$$('[data-wb-currency]').forEach(b=>b.addEventListener('click',()=>setDisplayCurrency(b.dataset.wbCurrency)));currentCurrency=$('#currency').value;syncCurrencyControls();const note=$('#wb-fx-note');fetch('https://api.frankfurter.app/latest?from=USD&to=MXN',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('FX unavailable');return r.json()}).then(d=>{const rate=Number(d?.rates?.MXN);if(!Number.isFinite(rate)||rate<=0)throw Error('Invalid FX');usdMxnRate=rate;fxIsLive=true;note.textContent='Indicative reference only · 1 USD = MX$'+rate.toFixed(4)+' · daily reference';renderList(wbCurrentRows);updateEstimator()}).catch(()=>{note.textContent='Indicative fallback only · 1 USD = MX$'+usdMxnRate.toFixed(2)+' · not a transaction quote'});function updateEstimator(){const s=$('#wb-estimate-price');if(!s)return;const usd=Number(s.value),v=currentCurrency==='USD'?usd:usd*usdMxnRate,fmt=n=>(currentCurrency==='USD'?'$':'MX$')+new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(n))+' '+currentCurrency;$('#wb-estimate-price-label').textContent=fmt(v);$('#wb-estimate-low').textContent=fmt(v*.045);$('#wb-estimate-high').textContent=fmt(v*.065);$('#wb-estimate-fx').textContent='Planning range only · '+(fxIsLive?'daily reference rate loaded':'fallback reference rate in use')+' · confirm actual costs with your notario'}$('#wb-estimate-price')?.addEventListener('input',updateEstimator);const prior=window.setDisplayCurrency;window.setDisplayCurrency=c=>{prior(c);updateEstimator()};updateEstimator();$$('.faq').forEach((item,i)=>{const h=item.querySelector('h3'),p=item.querySelector('p');if(!h||!p)return;const b=document.createElement('button');b.type='button';b.className='wb-faq-toggle';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','wb-faq-answer-'+i);b.innerHTML='<span>'+h.textContent+'</span><span aria-hidden="true">+</span>';p.id='wb-faq-answer-'+i;p.hidden=true;h.replaceWith(b);b.addEventListener('click',()=>{const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(on));p.hidden=!on})});const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(fine&&!reduce){const pill=document.createElement('div');pill.className='wb-cursor-pill';pill.setAttribute('aria-hidden','true');document.body.appendChild(pill);let x=0,y=0,raf=0;document.addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(()=>{pill.style.transform='translate3d('+(x+16)+'px,'+(y+16)+'px,0)';raf=0})},{passive:true});document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-cursor],.card-main,.tile');if(t){pill.textContent=t.dataset.cursor||(t.classList.contains('tile')?'EXPLORE DISTRICT':'VIEW RESIDENCE');pill.classList.add('visible')}else pill.classList.remove('visible')},{passive:true});$$('.hero .actions .btn,.home-lead-submit .btn').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mag-x',((e.clientX-r.left-r.width/2)/r.width*5)+'px');el.style.setProperty('--mag-y',((e.clientY-r.top-r.height/2)/r.height*4)+'px')},{passive:true});el.addEventListener('pointerleave',()=>{el.style.setProperty('--mag-x','0px');el.style.setProperty('--mag-y','0px')},{passive:true})})}$('.tile').forEach(tile=>tile.addEventListener('click',e=>{const name=tile.querySelector('h3')?.textContent.trim(),select=$('#hood');if(!name||!select)return;const option=[...select.options].find(o=>o.value.toLowerCase()===name.toLowerCase()||o.textContent.trim().toLowerCase()===name.toLowerCase());if(option){e.preventDefault();select.value=option.value;state.mode='for_sale';$('[data-listing-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.listingMode===state.mode)));loadProperties();$('#properties').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}}));$('[data-wb-quick-filter]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.wbQuickFilter;state.mode='for_sale';if(v==='Land'){$('#type').value='Land';$('#hood').value=''}else{$('#type').value='';$('#hood').value=v}$('[data-listing-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.listingMode===state.mode)));loadProperties();$('#properties').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}));updateShortlistDrawer()})();
+</script>
+
+<div class="wb-curtain" id="wb-curtain" aria-hidden="true"><div class="wb-curtain-mark">WITHBEASLEY</div><div class="wb-curtain-bottom"><span>20.9144° N · 100.7452° W</span><span id="wb-curtain-count">00%</span></div><div class="wb-curtain-line"></div></div>
+<canvas class="wb-atmosphere" id="wb-atmosphere" aria-hidden="true"></canvas>
+<div class="wb-coordinate" aria-hidden="true"><span>WITHBEASLEY</span><span>20.9144° N<br>100.7452° W</span></div>
+<nav class="wb-command" aria-label="Explore WithBeasley">
+  <a href="#properties" data-command="explore" class="is-active"><span>01</span> Explore</a>
+  <button type="button" data-command="index"><span>02</span> Index</button>
+  <a href="#wb-district-stage" data-command="districts"><span>03</span> Districts</a>
+  <button type="button" data-command="concierge"><span>04</span> Ask Blaze</button>
+  <button type="button" data-command="shortlist"><span>05</span> Shortlist <b id="wb-command-count">0</b></button>
+  <div class="wb-command-currency"><button type="button" data-wb-currency="MXN" aria-pressed="true">MXN</button><button type="button" data-wb-currency="USD" aria-pressed="false">USD</button></div>
+</nav>
+<section class="wb-district-stage" id="wb-district-stage" aria-labelledby="wb-district-title">
+ <div class="wb-stage-copy"><div class="eyebrow">The city, considered</div><h2 id="wb-district-title">Find your<br><em>own rhythm.</em></h2><p>Six distinct perspectives on San Miguel. Choose a district to focus the collection and explore the character of each area.</p><div class="wb-stage-stats"><span><small>SELECTED DISTRICT</small><strong id="wb-district-name">Centro</strong></span><span><small>SEARCH MODE</small><strong id="wb-district-mode">Walkable</strong></span></div></div>
+ <div class="wb-map-wrap"><svg class="wb-map" viewBox="0 0 720 560" role="img" aria-label="Schematic district map of San Miguel de Allende"><defs><pattern id="wb-map-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="currentColor" stroke-opacity=".09" stroke-width="1"/></pattern><linearGradient id="wb-map-fill" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b55338" stop-opacity=".38"/><stop offset="1" stop-color="#b55338" stop-opacity=".04"/></linearGradient></defs><rect width="720" height="560" fill="url(#wb-map-grid)"/><g class="wb-map-contours" fill="none" stroke="currentColor" stroke-opacity=".17"><path d="M-30 430C90 350 80 250 190 230S330 310 410 230 570 80 760 150"/><path d="M-30 465C100 385 110 285 205 270S345 340 430 265 600 130 760 190"/><path d="M-30 500C120 425 135 330 225 310S360 375 455 300 630 175 760 230"/><path d="M-30 385C70 305 70 210 175 185S315 265 390 190 560 45 760 110"/></g><path d="M85 315L180 205 305 175 390 220 520 165 640 250 590 390 465 440 330 405 205 455Z" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="4 8"/><g class="wb-map-zones"><path class="wb-zone is-selected" data-zone="Centro" d="M275 235L350 220 395 270 365 325 285 315 250 275Z"/><path class="wb-zone" data-zone="San Antonio" d="M205 275L250 275 285 315 260 370 190 360 165 320Z"/><path class="wb-zone" data-zone="Guadiana" d="M365 325L395 270 465 280 490 350 440 395 365 380Z"/><path class="wb-zone" data-zone="Atascadero" d="M350 220L390 155 480 150 520 205 465 280 395 270Z"/><path class="wb-zone" data-zone="La Lejona" d="M190 360L260 370 365 380 330 450 205 455 145 405Z"/><path class="wb-zone" data-zone="Malanquín" d="M490 350L465 280 520 205 625 250 610 370 535 415 440 395Z"/></g><g class="wb-map-labels"><text x="320" y="277">CENTRO</text><text x="205" y="327">SAN ANTONIO</text><text x="410" y="350">GUADIANA</text><text x="430" y="205">ATASCADERO</text><text x="250" y="415">LA LEJONA</text><text x="550" y="330">MALANQUÍN</text></g><g class="wb-map-points"><circle cx="322" cy="275" r="4"/><circle cx="222" cy="322" r="3"/><circle cx="420" cy="345" r="3"/><circle cx="445" cy="205" r="3"/><circle cx="260" cy="410" r="3"/><circle cx="555" cy="330" r="3"/></g></svg><div class="wb-map-legend"><span>SCHEMATIC DISTRICT INDEX</span><span>NOT A CADASTRAL MAP</span></div></div>
+ <div class="wb-district-list" role="group" aria-label="Choose a neighborhood"><button class="is-active" data-district="Centro"><span>01</span> Centro <small>Historic core</small></button><button data-district="San Antonio"><span>02</span> San Antonio <small>Creative quarter</small></button><button data-district="Guadiana"><span>03</span> Guadiana <small>Garden streets</small></button><button data-district="Atascadero"><span>04</span> Atascadero <small>Hillside calm</small></button><button data-district="La Lejona"><span>05</span> La Lejona <small>Modern ease</small></button><button data-district="Malanquín"><span>06</span> Malanquín <small>Country living</small></button></div>
+</section>
+<div class="wb-dossier" id="wb-dossier" aria-hidden="true"><button class="wb-dossier-backdrop" type="button" data-close-dossier aria-label="Close property details"></button><article class="wb-dossier-panel" role="dialog" aria-modal="true" aria-labelledby="wb-dossier-title"><button class="wb-dossier-close" type="button" data-close-dossier aria-label="Close">×</button><div id="wb-dossier-content"></div></article></div>
+<div class="wb-concierge" id="wb-concierge" aria-hidden="true"><button class="wb-concierge-backdrop" type="button" data-close-concierge aria-label="Close concierge"></button><section class="wb-concierge-panel" role="dialog" aria-modal="true" aria-labelledby="wb-concierge-title"><button class="wb-dossier-close" type="button" data-close-concierge aria-label="Close">×</button><div class="eyebrow">A more personal search</div><h2 id="wb-concierge-title">Ask Blaze.</h2><p>Describe what matters. I’ll translate your starting point into the existing property search.</p><div class="wb-prompt-chips"><button type="button" data-prompt="Quiet 3 bed home in Guadiana under $850k with a garden">Quiet 3 bed in Guadiana</button><button type="button" data-prompt="Walkable Centro property under $500k">Walkable Centro under $500k</button><button type="button" data-prompt="Land for development">Development land</button></div><form id="wb-natural-search"><label for="wb-natural-query">WHAT ARE YOU LOOKING FOR?</label><textarea id="wb-natural-query" rows="3" placeholder="A quiet 3 bedroom home in Guadiana under $850k…"></textarea><button class="wb-concierge-submit" type="submit">Translate into search ↗</button></form><div class="wb-concierge-response" id="wb-concierge-response" aria-live="polite">Your search stays connected to the live property collection.</div><a class="wb-concierge-whatsapp" href="https://wa.me/12109157177" target="_blank" rel="noopener">Prefer a conversation? Message Blaze ↗</a></section></div>
+
+
+<script id="wb-2027-cinematic-engine">
+(()=> {
+ const $=s=>document.querySelector(s), $=s=>[...document.querySelectorAll(s)];
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const curtain=$('#wb-curtain'),counter=$('#wb-curtain-count');
+ let start=performance.now(),raf=0;
+ const introFrame=now=>{const p=Math.min(1,(now-start)/1050);if(counter)counter.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';if(curtain?.querySelector('.wb-curtain-line'))curtain.querySelector('.wb-curtain-line').style.transform='scaleX('+p+')';if(p<1)raf=requestAnimationFrame(introFrame);else setTimeout(()=>curtain?.classList.add('is-gone'),150)};
+ if(reduce)curtain?.classList.add('is-gone');else raf=requestAnimationFrame(introFrame);
+ const canvas=$('#wb-atmosphere'),hero=$('.hero');
+ if(canvas&&hero&&!reduce){const ctx=canvas.getContext('2d',{alpha:true});let w=0,h=0,t=0,px=.5,py=.5,frame=0;const resize=()=>{const r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);w=r.width;h=r.height;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)};resize();new ResizeObserver(resize).observe(hero);if(fine)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();px=(e.clientX-r.left)/r.width;py=(e.clientY-r.top)/r.height},{passive:true});const draw=()=>{ctx.clearRect(0,0,w,h);t+=.004;const x=w*(.5+Math.sin(t)*.13)+((px-.5)*35),y=h*(.48+Math.cos(t*.7)*.1)+((py-.5)*24);const g=ctx.createRadialGradient(x,y,0,x,y,Math.max(w,h)*.62);g.addColorStop(0,'rgba(221,183,137,.12)');g.addColorStop(.4,'rgba(181,83,56,.045)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);frame=requestAnimationFrame(draw)};draw();addEventListener('pagehide',()=>cancelAnimationFrame(frame),{once:true})}
+ let scrollFrame=0,scrollNow=0,scrollTarget=0;const scrollTick=()=>{scrollTarget=scrollY; if(!scrollFrame&&!reduce)scrollFrame=requestAnimationFrame(function step(){scrollNow+=(scrollTarget-scrollNow)*.085;document.documentElement.style.setProperty('--wb-scroll-progress',String(scrollNow/Math.max(1,document.documentElement.scrollHeight-innerHeight)));document.documentElement.style.setProperty('--wb-hero-parallax',Math.min(100,scrollNow*.18)+'px');if(Math.abs(scrollTarget-scrollNow)>.25)scrollFrame=requestAnimationFrame(step);else scrollFrame=0})};addEventListener('scroll',scrollTick,{passive:true});scrollTick();
+ if(fine&&!reduce){document.addEventListener('pointermove',e=>{const card=e.target.closest('.card,.tile,.wb-command');if(!card)return;const r=card.getBoundingClientRect();card.style.setProperty('--wb-mouse-x',((e.clientX-r.left)/r.width*100)+'%');card.style.setProperty('--wb-mouse-y',((e.clientY-r.top)/r.height*100)+'%')},{passive:true})}
+ const command=$('.wb-command');command?.addEventListener('click',e=>{const b=e.target.closest('[data-command]');if(!b)return;const action=b.dataset.command;if(action==='index'){toggleRunway();}if(action==='concierge')openConcierge();if(action==='shortlist')$('#wb-shortlist-open')?.click();if(action==='explore'){$('#properties')?.scrollIntoView({behavior:reduce?'auto':'smooth'});setActive('explore')}});
+ function setActive(name){$('.wb-command [data-command]').forEach(x=>x.classList.toggle('is-active',x.dataset.command===name))}
+ const count=()=>{const n=wbSaved?.size||0;$('#wb-command-count').textContent=n;};const countTimer=setInterval(()=>{if($('#wb-command-count'))count();else clearInterval(countTimer)},800);
+ let runway=false,runwayNode=null,preview=null;
+ function toggleRunway(){const grid=$('#properties');if(!grid)return;if(runway&&runwayNode?.isConnected){runwayNode.remove();runwayNode=null;runway=false;const current=grid.querySelector('.properties');if(current)current.hidden=false;setActive('explore');return}runway=false;const cards=grid.querySelector('.properties');if(!cards)return;runway=true;if(runway){const rows=[...cards.querySelectorAll('.card')].map(c=>{const key=c.dataset.propertyKey,p=wbPropertyIndex[key];return p?{key,p}:null}).filter(Boolean);runwayNode=document.createElement('div');runwayNode.className='wb-runway-wrap';runwayNode.innerHTML='<table class="wb-runway"><thead><tr><th>NO.</th><th>PROPERTY</th><th>DISTRICT</th><th>AREA</th><th>ASKING</th></tr></thead><tbody>'+rows.map(({key,p},i)=>'<tr data-runway-key="'+esc(key)+'"><td>'+String(i+1).padStart(2,'0')+'</td><td>'+esc(cleanTitle(p.title))+'</td><td>'+esc(p.neighborhood||'San Miguel')+'</td><td>'+esc(size(p.construction_size)||size(p.lot_size)||'—')+'</td><td>'+esc(money(p.price,p.currency))+'</td></tr>').join('')+'</tbody></table>';cards.replaceWith(runwayNode);runwayNode.addEventListener('click',e=>{const tr=e.target.closest('[data-runway-key]');if(tr)openDossier(tr.dataset.runwayKey)});runwayNode.addEventListener('pointermove',e=>{const tr=e.target.closest('[data-runway-key]');if(!tr||!preview)return;const p=wbPropertyIndex[tr.dataset.runwayKey];preview.querySelector('img').src=firstImage(p);preview.querySelector('span').textContent=cleanTitle(p.title);preview.style.opacity='1';preview.style.transform='translate3d('+Math.min(innerWidth-245,e.clientX+22)+'px,'+Math.min(innerHeight-190,e.clientY+20)+'px,0)'},{passive:true});runwayNode.addEventListener('pointerleave',()=>preview&&(preview.style.opacity='0'));}setActive(runway?'index':'explore')}
+ preview=document.createElement('div');preview.className='wb-runway-preview';preview.innerHTML='<img alt=""><span></span>';document.body.append(preview);
+ function openDossier(key){const p=wbPropertyIndex[key];if(!p)return;const imgs=[firstImage(p),...(Array.isArray(p.images)?p.images.map(x=>typeof x==='string'?x:x?.url).filter(Boolean):[])].filter(Boolean);const unique=[...new Set(imgs)];const rent=p.status==='for_rent',wa='https://wa.me/12109157177?text='+encodeURIComponent('Hi Blaze, I would like to arrange a visit for '+cleanTitle(p.title)+'.');$('#wb-dossier-content').innerHTML='<div class="eyebrow">'+(rent?'FOR RENT':'PRIVATE COLLECTION')+' · '+esc(p.neighborhood||'SAN MIGUEL DE ALLENDE')+'</div><img class="wb-dossier-hero" src="'+esc(unique[0]||'')+'" alt="'+esc(cleanTitle(p.title))+'"><div class="wb-dossier-price">'+esc(money(p.price,p.currency))+(rent?' / MONTH':'')+'</div><h2 class="wb-dossier-title" id="wb-dossier-title">'+esc(cleanTitle(p.title))+'</h2><div class="wb-dossier-facts"><span>BEDROOMS<strong>'+(p.bedrooms||'—')+'</strong></span><span>BATHROOMS<strong>'+(p.bathrooms||'—')+'</strong></span><span>CONSTRUCTION<strong>'+(size(p.construction_size)||'—')+'</strong></span><span>LAND<strong>'+(size(p.lot_size)||'—')+'</strong></span></div>'+(unique.length>1?'<div class="wb-dossier-gallery">'+unique.slice(1,5).map(src=>'<img src="'+esc(src)+'" alt="" loading="lazy">').join('')+'</div>':'')+'<p class="wb-dossier-note">Property information is based on the current listing record. Confirm availability, measurements, title, and transaction details with the relevant local professionals before making a decision.</p><div class="wb-dossier-actions"><a href="'+wa+'" target="_blank" rel="noopener">Arrange a private visit ↗</a><button type="button" data-dossier-save="'+esc(key)+'">'+(wbSaved.has(key)?'♥ Saved':'♡ Save to shortlist')+'</button><a href="/properties/'+encodeURIComponent(p.slug||p.id)+'">Full property page ↗</a></div>';
+ const d=$('#wb-dossier');d.classList.add('is-open');d.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#wb-dossier-close')?.focus()}
+ function closeDossier(){const d=$('#wb-dossier');d.classList.remove('is-open');d.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+ document.addEventListener('click',e=>{if(e.target.closest('[data-close-dossier]'))closeDossier();const save=e.target.closest('[data-dossier-save]');if(save){const key=save.dataset.dossierSave;wbSaved.has(key)?wbSaved.delete(key):wbSaved.add(key);try{localStorage.setItem('wb_saved_homes',JSON.stringify([...wbSaved]))}catch{}renderList(wbCurrentRows);openDossier(key)}});
+ $('#properties')?.addEventListener('click',e=>{const a=e.target.closest('a.card-main');if(!a||e.target.closest('button'))return;const card=a.closest('.card'),key=card?.dataset.propertyKey;if(!key)return;e.preventDefault();openDossier(key)});
+ function openConcierge(){const c=$('#wb-concierge');c.classList.add('is-open');c.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#wb-natural-query')?.focus()}
+ function closeConcierge(){const c=$('#wb-concierge');c.classList.remove('is-open');c.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+ document.addEventListener('click',e=>{if(e.target.closest('[data-close-concierge]'))closeConcierge();const chip=e.target.closest('[data-prompt]');if(chip)$('#wb-natural-query').value=chip.dataset.prompt});
+ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ function parseNaturalQuery(raw){const q=normalize(raw),hoods=['Centro','San Antonio','Guadiana','Atascadero','La Lejona','Malanquín','Los Frailes','Ventanas'];const found=hoods.find(h=>q.includes(normalize(h)));const beds=q.match(/(\d+)\s*(?:bed|bedroom|br\b)/);const budget=q.match(/(?:under|below|less than|max(?:imum)?|hasta|menos de)\s*\$?\s*([\d,.]+)\s*(k|m|million|mil|millon|millones)?/);const type=q.includes('land')||q.includes('lot')||q.includes('terreno')?'Land':q.includes('condo')?'Condominium':q.includes('rent')?'for_rent':q.includes('villa')?'Villa':q.includes('house')||q.includes('home')?'House':'';let max=0;if(budget){max=Number(budget[1].replace(/,/g,''));const unit=budget[2]||'';if(/k|mil$/i.test(unit))max*=1000;else if(/m|million|millon/i.test(unit))max*=1000000;if(/usd|dollar|\$/.test(q)&&currentCurrency!=='USD')max*=usdMxnRate;else if(/mxn|peso/.test(q)&&currentCurrency==='USD')max/=usdMxnRate}return{hood:found,beds:beds?beds[1]+'+':'',type,max,raw}}
+ $('#wb-natural-search')?.addEventListener('submit',e=>{e.preventDefault();const raw=$('#wb-natural-query').value.trim();if(!raw)return;const p=parseNaturalQuery(raw);$('#hood').value=p.hood||'';$('#beds').value=p.beds||'';if(p.type==='for_rent'){state.mode='for_rent';$('#type').value=''}else if(p.type){state.mode='for_sale';$('#type').value=p.type}else state.mode='for_sale';if(p.max){const options=[...$('#price').options].slice(1);const match=options.find(o=>Number(o.value)>=p.max);$('#price').value=match?match.value:''}else $('#price').value='';$('[data-listing-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.listingMode===state.mode)));loadProperties();const applied=[p.hood,p.beds&&p.beds+' bedrooms',p.type,p.max&&('max '+money(p.max,currentCurrency))].filter(Boolean);$('#wb-concierge-response').textContent='Search translated: '+(applied.join(' · ')||'general property search')+'. The live collection is now filtered below.';closeConcierge();setTimeout(()=>$('#properties')?.scrollIntoView({behavior:reduce?'auto':'smooth'}),180)});
+ $('.wb-district-list [data-district],.wb-zone[data-zone]').forEach(el=>el.addEventListener('click',()=>{const name=el.dataset.district||el.dataset.zone;$('[data-district]').forEach(b=>b.classList.toggle('is-active',b.dataset.district===name));$('.wb-zone').forEach(z=>z.classList.toggle('is-selected',z.dataset.zone===name));$('#wb-district-name').textContent=name;const descriptors={'Centro':'Walkable','San Antonio':'Creative','Guadiana':'Garden streets','Atascadero':'Hillside','La Lejona':'Modern ease','Malanquín':'Country living'};$('#wb-district-mode').textContent=descriptors[name]||'Explore';const opt=[...$('#hood').options].find(o=>normalize(o.value)===normalize(name));if(opt)$('#hood').value=opt.value;state.mode='for_sale';$('[data-listing-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.listingMode===state.mode)));loadProperties();setActive('districts');$('#properties').scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDossier();closeConcierge()}});
+ // Ensure the floating command bar remains in sync with the saved-home state.
+ document.addEventListener('click',e=>{if(e.target.closest('[data-wb-save],[data-dossier-save],[data-wb-remove-saved]'))setTimeout(count,50)});
+})();
 </script>
 </body></html>
