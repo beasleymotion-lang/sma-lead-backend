@@ -432,7 +432,45 @@ body{background:var(--paper);color:var(--ink);letter-spacing:-.012em}
 @media(max-width:760px){.wb-advanced-property-suite{grid-template-columns:1fr 1fr}.wb-live-search{grid-column:1/-1}.wb-compare-dock{align-items:flex-start}.wb-compare-dock span{max-width:180px}.wb-compare-actions{flex-wrap:wrap;justify-content:flex-end}.wb-compare-table th,.wb-compare-table td{padding:10px 7px;font-size:10px}.wb-compare-table td:first-child{width:80px}}
 @media(max-width:420px){.wb-advanced-property-suite{grid-template-columns:1fr 1fr}.wb-share-search,.wb-saved-filter{padding:0 8px;font-size:9px}.wb-compare-dock{bottom:10px;padding:12px}.wb-compare-actions button{padding:9px 8px}}
 @media(prefers-reduced-motion:reduce){.wb-modal,.wb-card-actions button{transition:none}}
-</style></head>
+</style>
+<style id="wb-2027-competition-finish">
+:root{--wb-espresso:#241a14;--wb-brass:#c5a16b;--wb-ivory:#f7f3ec;--wb-silk:#e9dfd0;--wb-smooth:cubic-bezier(.19,1,.22,1)}
+::selection{background:#c5a16b;color:#241a14}
+:focus-visible{outline:2px solid var(--wb-brass)!important;outline-offset:4px}
+html{scroll-padding-top:100px}
+body{scrollbar-color:#b3946a #f2ede5;scrollbar-width:thin}
+.hero{position:relative;isolation:isolate}
+.hero:focus-within{--wb-focus:1}
+.hero .wrap{z-index:4}
+.hero:after{pointer-events:none}
+.wb-hero-light{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.65;background:radial-gradient(440px circle at var(--wb-light-x,65%) var(--wb-light-y,42%),rgba(219,185,128,.17),transparent 68%);mix-blend-mode:screen}
+.hero .actions .btn{position:relative;overflow:hidden;isolation:isolate}
+.hero .actions .btn:after{content:"";position:absolute;inset:-120% auto -120% -45%;width:28%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent);transform:translateX(-180%) rotate(18deg);transition:transform .9s var(--wb-smooth);z-index:-1}
+.hero .actions .btn:hover:after{transform:translateX(650%) rotate(18deg)}
+.nav{transition:background .45s var(--wb-smooth),padding .45s var(--wb-smooth),color .3s ease,box-shadow .45s ease}
+.nav .links a{position:relative}
+.nav .links a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:currentColor;transition:right .4s var(--wb-smooth)}
+.nav .links a:hover:after,.nav .links a[aria-current="location"]:after{right:0}
+.section{position:relative}
+.sectionhead h2,.subhead h2,.about-copy h2{letter-spacing:-.035em;text-wrap:balance}
+.card{position:relative;isolation:isolate;transform-style:preserve-3d}
+.card:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--wb-card-x,50%) var(--wb-card-y,50%),rgba(220,190,145,.18),transparent 65%);transition:opacity .4s ease}
+.card:hover:before{opacity:1}
+.cardimg{isolation:isolate}
+.cardimg:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 -70px 90px rgba(24,17,12,.13)}
+.cardimg img{will-change:transform}
+.cardbody{position:relative;z-index:2}
+.wb-card-actions{position:relative;z-index:4}
+.wb-2027-top{position:fixed;right:24px;bottom:24px;z-index:90;width:48px;height:48px;border:1px solid rgba(197,161,107,.65);border-radius:50%;background:rgba(36,26,20,.92);color:#fff;display:grid;place-items:center;font-size:19px;box-shadow:0 12px 32px rgba(20,14,10,.2);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .35s ease,transform .45s var(--wb-smooth),visibility .35s ease,background .2s ease;cursor:pointer;backdrop-filter:blur(14px)}
+.wb-2027-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-2027-top:hover{background:#a17a4b;transform:translateY(-4px)}
+.wb-2027-toast{position:fixed;left:50%;bottom:28px;z-index:120;transform:translate(-50%,18px);padding:13px 18px;border:1px solid rgba(197,161,107,.35);background:rgba(36,26,20,.96);color:#fff;font:500 12px Manrope,sans-serif;letter-spacing:.02em;box-shadow:0 18px 45px rgba(20,14,10,.22);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .35s var(--wb-smooth),visibility .25s}
+.wb-2027-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.wb-2027-toast strong{color:#dfc18f;font-weight:700}
+@media(max-width:700px){.wb-2027-top{right:14px;bottom:14px;width:44px;height:44px}.wb-2027-toast{bottom:70px;width:max-content;max-width:calc(100vw - 32px);text-align:center}.card:before{display:none}}
+@media(prefers-reduced-motion:reduce){.hero .actions .btn:after,.wb-2027-top,.wb-2027-toast,.nav .links a:after{transition:none!important}}
+</style>
+</head>
 <body>
 <nav class="nav" id="nav"><div class="wrap navin"><a class="brand" href="/">WithBeasley</a><div class="links"><a href="/">Home</a><a href="/properties">Properties</a><a href="/properties?type=Land">Land</a><a href="/buy">Buy</a><a href="/sell">Sell</a><a href="/rent">Rent</a><a href="/neighborhoods">Neighborhoods</a><a href="/guides">Guides</a></div><a class="navcta" href="#contact">Contact</a><button class="mobile-toggle" id="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu ☰</button><div class="mobile-menu" id="mobile-menu"><a href="/">Home</a><a href="/properties">All properties</a><a href="/properties?type=House">Homes</a><a href="/properties?type=Land">Land</a><a href="/properties?status=for_rent">Rentals</a><a href="/buy">Buy</a><a href="/sell">Sell</a><a href="/neighborhoods">Neighborhoods</a><a href="/guides">Guides</a><a href="#contact">Contact</a></div></div></nav>
 <main>
@@ -574,4 +612,44 @@ document.getElementById('nav').classList.remove('scrolled');window.addEventListe
  document.getElementById('wb-share-search')?.addEventListener('click',async()=>{const u=new URL(location.href);['type','currency','price','beds','baths','hood'].forEach(id=>{const el=document.getElementById(id);if(el?.value)u.searchParams.set(id,el.value);else u.searchParams.delete(id)});if(query?.value)u.searchParams.set('q',query.value);try{await navigator.clipboard.writeText(u.toString());const b=document.getElementById('wb-share-search');b.textContent='Link copied ✓';setTimeout(()=>b.textContent='Share this search ↗',1800)}catch{prompt('Copy your search link',u.toString())}});
  const params=new URLSearchParams(location.search);if(params.has('q'))query.value=params.get('q');refresh();
 })();
-</script></body></html>
+</script>
+<button class="wb-2027-top" id="wb-2027-top" type="button" aria-label="Back to top">↑</button>
+<div class="wb-2027-toast" id="wb-2027-toast" role="status" aria-live="polite"></div>
+<script id="wb-2027-interactions">
+(()=> {
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const hero=document.querySelector('.hero');
+ if(hero){
+  const light=document.createElement('div');light.className='wb-hero-light';light.setAttribute('aria-hidden','true');hero.appendChild(light);
+  if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--wb-light-x',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');hero.style.setProperty('--wb-light-y',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')},{passive:true});
+  }
+ }
+ const top=document.getElementById('wb-2027-top');
+ const syncTop=()=>top?.classList.toggle('is-visible',scrollY>650);
+ addEventListener('scroll',syncTop,{passive:true});syncTop();
+ top?.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+ const toast=document.getElementById('wb-2027-toast');let toastTimer;
+ const showToast=message=>{if(!toast)return;toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)};
+ document.addEventListener('click',e=>{
+  const save=e.target.closest('[data-wb-save]'),compare=e.target.closest('[data-wb-compare]');
+  if(save)showToast(save.getAttribute('aria-pressed')==='true'?'Home saved to your shortlist':'Home removed from your shortlist');
+  if(compare)showToast(compare.getAttribute('aria-pressed')==='true'?'Added to property comparison':'Removed from comparison');
+ },true);
+ document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){
+   const q=document.getElementById('wb-listing-query');if(q){e.preventDefault();q.focus();q.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+  }
+  if(e.key==='Escape'&&document.activeElement?.id==='wb-listing-query'){document.activeElement.blur()}
+ });
+ const sections=[...document.querySelectorAll('main section[id],section[id]')].filter(s=>s.id);
+ const navLinks=[...document.querySelectorAll('.nav a[href^="#"],.mobile-menu a[href^="#"]')];
+ if('IntersectionObserver'in window&&sections.length&&navLinks.length){
+  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>{if(a.getAttribute('href')==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}}),{rootMargin:'-30% 0px -60% 0px'});
+  sections.forEach(s=>io.observe(s));
+ }
+ const grid=document.getElementById('properties');
+ grid?.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--wb-card-x',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--wb-card-y',((e.clientY-r.top)/r.height*100)+'%')},{passive:true});
+})();
+</script>
+</body></html>
