@@ -483,6 +483,12 @@ html{scroll-padding-top:100px}body{background:var(--wb-limestone)}.nav{padding:1
 @media(max-width:1000px){.nav .links{display:none}.mobile-toggle{display:block}.wb-nav-actions{margin-left:auto}.navcta{display:none}.wb-estimator-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.nav{padding:10px 0}.navin{gap:8px}.brand{font-size:23px}.wb-nav-actions{gap:5px}.wb-shortlist-open{padding:9px 8px;font-size:9px}.wb-currency-toggle button{padding:7px 8px}.hero .wrap{padding-top:95px}.hero .wrap>h1{font-size:clamp(54px,14vw,78px)}.wb-advanced-property-suite{grid-template-columns:1fr 1fr}.wb-live-search{grid-column:1/-1}.wb-mobile-dock{position:fixed;z-index:180;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:5px;padding:6px;border-radius:999px;background:rgba(22,21,19,.95)}.wb-mobile-dock a,.wb-mobile-dock button{display:grid;place-items:center;min-height:42px;border:0;border-radius:999px;background:transparent;color:#fff;text-decoration:none;font:700 10px var(--wb-sans)}.wb-mobile-dock .wb-mobile-wa{background:var(--wb-terracotta)}body{padding-bottom:78px}.wb-shortlist-footer{padding-bottom:90px}.wb-estimator-panel label{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.wb-shortlist-drawer,.wb-shortlist-backdrop,.wb-faq-toggle span{transition:none!important}.wb-shortlist-drawer{transform:none;display:none}.wb-shortlist-drawer.open{display:flex}}
+
+/* Motion contract: transitions stay on compositor friendly properties. */
+*,*::before,*::after{transition-property:transform,opacity,clip-path!important}
+.hero{animation:none!important}
+:focus-visible{outline:2px solid var(--wb-terracotta);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important;scroll-snap-type:none!important}}
 </style>
 </head>
 <body>
